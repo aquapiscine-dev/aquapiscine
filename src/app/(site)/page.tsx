@@ -11,13 +11,17 @@ export const dynamic = "force-dynamic";
 export default async function HomePage() {
   const categories = await getCategoryTree();
 
-  const [aspirRes, pompeRes] = await Promise.all([
+  const [aspirRes, pompeRes, prelateRes, kituriRes] = await Promise.all([
     getCategorySubtreeIds("aspiratoare-automate"),
     getCategorySubtreeIds("pompe-piscina"),
+    getCategorySubtreeIds("prelate-si-derulatoare"),
+    getCategorySubtreeIds("kituri-filtrare"),
   ]);
-  const [{ products: aspiratoare }, { products: pompe }] = await Promise.all([
-    queryProducts({ categoryIds: aspirRes?.ids ?? [], perPage: 12, sort: "noutati" }),
+  const [{ products: pompe }, { products: aspiratoare }, { products: prelate }, { products: kituri }] = await Promise.all([
     queryProducts({ categoryIds: pompeRes?.ids ?? [], perPage: 12, sort: "noutati" }),
+    queryProducts({ categoryIds: aspirRes?.ids ?? [], perPage: 12, sort: "noutati" }),
+    queryProducts({ categoryIds: prelateRes?.ids ?? [], perPage: 12, sort: "noutati" }),
+    queryProducts({ categoryIds: kituriRes?.ids ?? [], perPage: 12, sort: "noutati" }),
   ]);
 
   return (
@@ -191,6 +195,32 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* POMPE DE FILTRARE — 12 produse, 6 pe rând */}
+      {pompe.length > 0 && (
+        <section className="bg-white">
+          <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 py-10">
+            <div className="flex items-end justify-between mb-5">
+              <div>
+                <h2 className="font-display text-2xl font-bold tracking-tight text-ink">
+                  Pompe de filtrare
+                </h2>
+                <p className="mt-1 text-sm text-slate">Pompe de circulație, dozatoare și de caldă — cele mai căutate modele.</p>
+              </div>
+              <Link href="/categorie-produs/filtrare-piscina/pompe-piscina/" className="font-cta text-sm font-medium text-primary-deep hover:underline shrink-0">
+                Vezi toate →
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-px bg-grout border border-grout">
+              {pompe.map((p, i) => (
+                <div key={p.id} className="bg-white">
+                  <ProductTile product={p} index={i} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* ASPIRATOARE AUTOMATE — 12 produse, 6 pe rând */}
       {aspiratoare.length > 0 && (
         <section className="bg-water-50">
@@ -208,6 +238,58 @@ export default async function HomePage() {
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-px bg-grout border border-grout">
               {aspiratoare.map((p, i) => (
+                <div key={p.id} className="bg-white">
+                  <ProductTile product={p} index={i} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* PRELATE ȘI DERULATOARE — 12 produse, 6 pe rând */}
+      {prelate.length > 0 && (
+        <section className="bg-white">
+          <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 py-10">
+            <div className="flex items-end justify-between mb-5">
+              <div>
+                <h2 className="font-display text-2xl font-bold tracking-tight text-ink">
+                  Prelate și derulatoare
+                </h2>
+                <p className="mt-1 text-sm text-slate">Acoperiri și sisteme de rulare pentru piscină.</p>
+              </div>
+              <Link href="/categorie-produs/prelate-si-derulatoare/" className="font-cta text-sm font-medium text-primary-deep hover:underline shrink-0">
+                Vezi toate →
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-px bg-grout border border-grout">
+              {prelate.map((p, i) => (
+                <div key={p.id} className="bg-white">
+                  <ProductTile product={p} index={i} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* KITURI FILTRARE — 12 produse, 6 pe rând */}
+      {kituri.length > 0 && (
+        <section className="bg-water-50">
+          <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 py-10">
+            <div className="flex items-end justify-between mb-5">
+              <div>
+                <h2 className="font-display text-2xl font-bold tracking-tight text-ink">
+                  Kituri de filtrare
+                </h2>
+                <p className="mt-1 text-sm text-slate">Sisteme complete de filtrare pentru piscina ta.</p>
+              </div>
+              <Link href="/categorie-produs/kituri-filtrare/" className="font-cta text-sm font-medium text-primary-deep hover:underline shrink-0">
+                Vezi toate →
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-px bg-grout border border-grout">
+              {kituri.map((p, i) => (
                 <div key={p.id} className="bg-white">
                   <ProductTile product={p} index={i} />
                 </div>
@@ -237,35 +319,8 @@ export default async function HomePage() {
           { label: "Mozaic", slug: "mozaic" },
           { label: "Țevi și fitinguri", slug: "tevi-si-fitinguri" },
           { label: "Iluminare piscine", slug: "iluminare-piscine" },
-          { label: "Componente ABS", slug: "componente-abs" },
         ]}
       />
-
-      {/* POMPE — 12 produse, 6 pe rând */}
-      {pompe.length > 0 && (
-        <section className="bg-white">
-          <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 py-10">
-            <div className="flex items-end justify-between mb-5">
-              <div>
-                <h2 className="font-display text-2xl font-bold tracking-tight text-ink">
-                  Pompe pentru piscină
-                </h2>
-                <p className="mt-1 text-sm text-slate">Pompe de circulație, dozatoare și de caldă — cele mai căutate modele.</p>
-              </div>
-              <Link href="/categorie-produs/filtrare-piscina/pompe-piscina/" className="font-cta text-sm font-medium text-primary-deep hover:underline shrink-0">
-                Vezi toate →
-              </Link>
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-px bg-grout border border-grout">
-              {pompe.map((p, i) => (
-                <div key={p.id} className="bg-white">
-                  <ProductTile product={p} index={i} />
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
     </>
   );
 }

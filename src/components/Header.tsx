@@ -40,21 +40,25 @@ export async function Header() {
 
             {/* Search bar — centered */}
             <div className="flex-1 max-w-xl mx-4 min-w-0">
-              <div className="relative">
-                <input
-                  type="search"
-                  placeholder="Caută pompe, filtre, piscine..."
-                  className="w-full min-w-0 h-10 rounded-lg border border-grout bg-water-50 px-4 pr-10 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
-                />
-                <svg
-                  className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate/50"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
-              </div>
+              <form action="/produse" method="GET" role="search">
+                <div className="relative">
+                  <input
+                    type="search"
+                    name="q"
+                    placeholder="Caută pompe, filtre, piscine..."
+                    className="w-full min-w-0 h-10 rounded-lg border border-grout bg-water-50 px-4 pr-10 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                  />
+                  <button
+                    type="submit"
+                    aria-label="Caută"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-slate/50 hover:text-primary-deep transition-colors"
+                  >
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                  </button>
+                </div>
+              </form>
             </div>
 
             {/* Auth + cart */}
