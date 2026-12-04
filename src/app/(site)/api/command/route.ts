@@ -5,7 +5,7 @@ import { hashParola, seteazaSesiune } from "@/lib/clientAuth";
 import { getSql } from "@/lib/db";
 import { estimatePrices, coletContent, type ColetAddress } from "@/lib/coleteonline";
 import { JUDETE, sectorBucuresti } from "@/lib/judete";
-import { greutateColet, estePaletizat, PRET_PALETIZAT_RON, PRET_CURIER_RON } from "@/lib/livrare";
+import { greutateColet, estePaletizat, PRET_PALETIZAT_RON } from "@/lib/livrare";
 
 const SENDER_COLET: ColetAddress = {
   countryCode: "RO",
@@ -154,7 +154,7 @@ export async function POST(req: Request) {
       if (!pret.ok) {
         return NextResponse.json({ ok: false, error: pret.error ?? "Nu s-a putut calcula livrarea. Verifică adresa." }, { status: 400 });
       }
-      costLivrareFinal = PRET_CURIER_RON;
+      costLivrareFinal = Math.round(pret.pret! * 100) / 100;
       curierNume = pret.curier;
     }
 

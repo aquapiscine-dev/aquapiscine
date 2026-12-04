@@ -1,6 +1,5 @@
-// Reguli de livrare: <=25 kg -> curier ColetOnline 35 RON/colet fix, >25 kg -> paletizat 250 RON
+// Reguli de livrare: <=25 kg -> curier ColetOnline (pret real din API), >25 kg -> paletizat 250 RON
 export const GREUTATE_MAX_COLET_KG = 25;
-export const PRET_CURIER_RON = 35;
 export const PRET_PALETIZAT_RON = 250;
 export const GREUTATE_DEFAULT_PRODUS_KG = 2; // pentru produse fara greutate specificata
 

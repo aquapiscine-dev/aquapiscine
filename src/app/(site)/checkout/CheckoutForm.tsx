@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { getCart, saveCart, type CartProduct } from "@/components/AddToCartButton";
 import { SHOWROOM } from "@/lib/site";
 import { JUDETE } from "@/lib/judete";
-import { greutateColet, estePaletizat, PRET_PALETIZAT_RON, PRET_CURIER_RON } from "@/lib/livrare";
+import { greutateColet, estePaletizat, PRET_PALETIZAT_RON } from "@/lib/livrare";
 
 const fmt = (n: number) =>
   `${n.toLocaleString("ro-RO", { minimumFractionDigits: 2 })} RON`;
@@ -85,10 +85,11 @@ export function CheckoutForm() {
   );
   const greutate = useMemo(() => greutateColet(items ?? []), [items]);
   const paletizat = estePaletizat(greutate);
+  const curierPret = curierOptiuni.find((o) => o.serviceId === curierSelectat)?.price ?? 0;
   const costLivrare =
     livrareTip === "ridicare" ? 0
     : livrareTip === "paletizat" ? PRET_PALETIZAT_RON
-    : curierSelectat != null ? PRET_CURIER_RON
+    : curierSelectat != null ? curierPret
     : 0;
   const total = subtotal + costLivrare;
 
@@ -432,7 +433,7 @@ export function CheckoutForm() {
                             <span className="block font-cta text-xs text-slate">Livrare la adresa indicată</span>
                           </span>
                           <span className="font-cta text-sm font-bold text-ink whitespace-nowrap">
-                            {fmt(PRET_CURIER_RON)}
+                            {fmt(o.price)}
                           </span>
                         </button>
                       ))}
