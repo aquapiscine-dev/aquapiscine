@@ -277,19 +277,19 @@ export function CheckoutForm() {
 
   return (
     <form onSubmit={submit} className="depth-bg min-h-screen">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10">
-        <h1 className="font-display text-3xl font-bold tracking-tight text-ink">Finalizarea comenzii</h1>
+      <div className="mx-auto max-w-6xl px-3 sm:px-4 lg:px-8 py-6 sm:py-10">
+        <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-ink">Finalizarea comenzii</h1>
         <p className="font-cta text-sm text-slate mt-1">
           {count} {count === 1 ? "produs" : "produse"} în coș
         </p>
 
-        <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_380px]">
+        <div className="mt-6 lg:mt-8 grid grid-cols-1 gap-6 lg:gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
           {/* Stânga: formulare */}
-          <div className="space-y-6">
+          <div className="min-w-0 space-y-4 sm:space-y-6">
             {/* 1. Contact */}
-            <section className="tile p-6">
-              <h2 className="font-display text-lg font-bold text-ink">1. Date de contact</h2>
-              <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <section className="tile p-4 sm:p-6">
+              <h2 className="font-display text-base sm:text-lg font-bold text-ink">1. Date de contact</h2>
+              <div className="mt-4 grid gap-3 sm:gap-4 sm:grid-cols-2">
                 <Field label="Prenume" required>
                   <input className={inputCls} value={prenume} onChange={(e) => setPrenume(e.target.value)} autoComplete="given-name" />
                 </Field>
@@ -306,8 +306,8 @@ export function CheckoutForm() {
             </section>
 
             {/* 2. Livrare */}
-            <section className="tile p-6">
-              <h2 className="font-display text-lg font-bold text-ink">2. Livrare</h2>
+            <section className="tile p-4 sm:p-6">
+              <h2 className="font-display text-base sm:text-lg font-bold text-ink">2. Livrare</h2>
               <p className="mt-1 font-cta text-xs text-slate">
                 Greutate estimată: <span className="font-semibold text-ink">{greutate.toLocaleString("ro-RO")} kg</span>
                 {paletizat && " — transportul se face paletizat"}
@@ -424,15 +424,15 @@ export function CheckoutForm() {
                           key={o.serviceId}
                           type="button"
                           onClick={() => setCurierSelectat(o.serviceId)}
-                          className={`flex w-full items-center justify-between rounded-xl border p-4 text-left transition-colors ${
+                          className={`flex w-full items-center justify-between gap-2 rounded-xl border p-3 sm:p-4 text-left transition-colors ${
                             curierSelectat === o.serviceId ? "border-primary bg-water-50 ring-2 ring-primary/20" : "border-grout hover:border-primary/50"
                           }`}
                         >
-                          <span>
-                            <span className="block font-cta text-sm font-bold text-ink">{o.courierName} — {o.serviceName}</span>
-                            <span className="block font-cta text-xs text-slate">Livrare la adresa indicată</span>
+                          <span className="min-w-0 flex-1">
+                            <span className="block font-cta text-xs sm:text-sm font-bold text-ink truncate">{o.courierName} — {o.serviceName}</span>
+                            <span className="block font-cta text-[10px] sm:text-xs text-slate">Livrare la adresa indicată</span>
                           </span>
-                          <span className="font-cta text-sm font-bold text-ink whitespace-nowrap">
+                          <span className="font-cta text-xs sm:text-sm font-bold text-ink whitespace-nowrap shrink-0">
                             {fmt(o.price)}
                           </span>
                         </button>
@@ -444,8 +444,8 @@ export function CheckoutForm() {
             </section>
 
             {/* 3. Facturare */}
-            <section className="tile p-6">
-              <h2 className="font-display text-lg font-bold text-ink">3. Facturare</h2>
+            <section className="tile p-4 sm:p-6">
+              <h2 className="font-display text-base sm:text-lg font-bold text-ink">3. Facturare</h2>
               <label className="mt-4 flex items-center gap-2.5 font-cta text-sm text-ink cursor-pointer">
                 <input type="checkbox" checked={peFirma} onChange={(e) => setPeFirma(e.target.checked)} className="h-4 w-4 rounded border-grout accent-primary" />
                 Factură pe firmă
@@ -487,8 +487,8 @@ export function CheckoutForm() {
             </section>
 
             {/* 4. Plată */}
-            <section className="tile p-6">
-              <h2 className="font-display text-lg font-bold text-ink">4. Metodă de plată</h2>
+            <section className="tile p-4 sm:p-6">
+              <h2 className="font-display text-base sm:text-lg font-bold text-ink">4. Metodă de plată</h2>
               <div className="mt-4 space-y-3">
                 {([
                   { v: "card" as const, t: "Card bancar", d: "Plată online securizată prin Plati.online (Visa / Mastercard)" },
@@ -515,8 +515,8 @@ export function CheckoutForm() {
             </section>
 
             {/* 5. Cont opțional */}
-            <section className="tile p-6">
-              <h2 className="font-display text-lg font-bold text-ink">5. Cont (opțional)</h2>
+            <section className="tile p-4 sm:p-6">
+              <h2 className="font-display text-base sm:text-lg font-bold text-ink">5. Cont (opțional)</h2>
               <label className="mt-4 flex items-center gap-2.5 font-cta text-sm text-ink cursor-pointer">
                 <input type="checkbox" checked={creeazaCont} onChange={(e) => setCreeazaCont(e.target.checked)} className="h-4 w-4 rounded border-grout accent-primary" />
                 Creează-mi un cont pentru a-mi urmări comenzile
@@ -549,15 +549,15 @@ export function CheckoutForm() {
           </div>
 
           {/* Dreapta: sumar */}
-          <aside className="lg:sticky lg:top-24 lg:self-start">
-            <div className="tile p-6">
+          <aside className="min-w-0 lg:sticky lg:top-24 lg:self-start">
+            <div className="tile p-4 sm:p-6">
               <h2 className="font-display text-lg font-bold text-ink">Comanda ta</h2>
-              <ul className="mt-4 max-h-72 space-y-3 overflow-y-auto pr-1">
+              <ul className="mt-4 max-h-60 sm:max-h-72 space-y-3 overflow-y-auto pr-1">
                 {items.map((i) => {
                   const qty = i.qty ?? 1;
                   return (
-                    <li key={i.id} className="flex items-center gap-3">
-                      <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-grout bg-water-50">
+                    <li key={i.id} className="flex items-center gap-2 sm:gap-3">
+                      <div className="relative h-12 w-12 sm:h-14 sm:w-14 shrink-0 overflow-hidden rounded-lg border border-grout bg-water-50">
                         {i.image ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={i.image} alt={i.name} className="absolute inset-0 h-full w-full object-contain p-1" />

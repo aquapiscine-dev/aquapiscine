@@ -54,7 +54,7 @@ export function DealsSection({ tabs }: { tabs: { label: string; slug?: string; m
           <h2 className="font-display text-2xl lg:text-3xl font-bold tracking-tight text-ink">
             Oferte săptămânii
           </h2>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             {tabs.map((t, i) => (
               <button
                 key={t.label}

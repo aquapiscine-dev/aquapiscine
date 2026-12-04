@@ -37,7 +37,7 @@ export function CartBadge() {
       <span className="hidden sm:inline">
         {count} {count === 1 ? "produs" : "produse"}
       </span>
-      <span className="text-slate/60">{total.toLocaleString("ro-RO", { minimumFractionDigits: 2 })} RON</span>
+      <span className="hidden sm:inline text-slate/60">{total.toLocaleString("ro-RO", { minimumFractionDigits: 2 })} RON</span>
     </Link>
   );
 }
