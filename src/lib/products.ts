@@ -224,15 +224,18 @@ type CategoryRow = {
   product_count: number;
 };
 
+import { unstable_cache } from "next/cache";
+
 // Ierarhia reala aquapiscine: parinti cu copii + count produse in subtree
-export async function getCategoryTree(): Promise<CategoryNode[]> {
-  const sql = getSql();
-  const rows = (await sql`
-    SELECT c.id, c.name, c.slug, c.parent_id, c.image, c.legacy_path,
-           COUNT(DISTINCT p.id)::int AS product_count
-    FROM categories c
-    LEFT JOIN products p ON p.category_id = c.id AND p.is_active = 1
-    GROUP BY c.id`) as CategoryRow[];
+export const getCategoryTree = unstable_cache(
+  async (): Promise<CategoryNode[]> => {
+    const sql = getSql();
+    const rows = (await sql`
+      SELECT c.id, c.name, c.slug, c.parent_id, c.image, c.legacy_path,
+             COUNT(DISTINCT p.id)::int AS product_count
+      FROM categories c
+      LEFT JOIN products p ON p.category_id = c.id AND p.is_active = 1
+      GROUP BY c.id`) as CategoryRow[];
 
   const byParent = new Map<number | null, CategoryRow[]>();
   for (const r of rows) {
@@ -301,7 +304,10 @@ export async function getCategoryTree(): Promise<CategoryNode[]> {
     .sort((a, b) => b.product_count - a.product_count);
 
   return parents;
-}
+  },
+  ["category-tree"],
+  { revalidate: 3600 }
+);
 
 // ID-urile categoriei + ale tuturor urmasilor (subtree)
 export async function getCategorySubtreeIds(slug: string): Promise<{ cat: Awaited<ReturnType<typeof getCategoryWithChildren>> & object; ids: number[] } | null> {

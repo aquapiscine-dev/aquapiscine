@@ -18,7 +18,12 @@ const PHONES = [
 ];
 
 export async function Header() {
-  const categories = await getCategoryTree();
+  let categories: Awaited<ReturnType<typeof getCategoryTree>> = [];
+  try {
+    categories = await getCategoryTree();
+  } catch {
+    // DB indisponibil la build — randam header fara categorii
+  }
 
   return (
     <header className="sticky top-0 z-50 bg-white">
