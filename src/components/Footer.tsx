@@ -26,9 +26,10 @@ export function Footer() {
             <h3 className="font-display text-sm font-bold uppercase tracking-wider text-white/90">Informații</h3>
             <ul className="mt-4 space-y-2 text-sm text-white/60">
               <li><Link href="/despre-noi" className="hover:text-white transition-colors">Despre noi</Link></li>
-              <li><Link href="/termeni" className="hover:text-white transition-colors">Termeni și condiții</Link></li>
+              <li><Link href="/termeni-si-conditii" className="hover:text-white transition-colors">Termeni și condiții</Link></li>
+              <li><Link href="/livrare-si-returnare" className="hover:text-white transition-colors">Livrare și returnare</Link></li>
               <li><Link href="/politica-confidentialitate" className="hover:text-white transition-colors">Confidențialitate</Link></li>
-              <li><Link href="/retururi" className="hover:text-white transition-colors">Retururi</Link></li>
+              <li><Link href="/politica-cookie" className="hover:text-white transition-colors">Cookie-uri</Link></li>
             </ul>
           </div>
           <div>

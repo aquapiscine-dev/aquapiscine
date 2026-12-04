@@ -151,3 +151,36 @@ body {
 .product-desc img { max-width: 100%; height: auto; }
 .product-desc table { border-collapse: collapse; width: 100%; margin: 1em 0; }
 .product-desc td, .product-desc th { border: 1px solid var(--color-grout); padding: 0.5em 0.75em; }
+
+/* Pagini legale — continut copiat de pe vechiul site (HTML cu inline styles) */
+.legal-content {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--color-ink);
+}
+.legal-content h1, .legal-content h2, .legal-content h3, .legal-content h4, .legal-content h5 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-ink);
+  margin: 1.6em 0 0.6em;
+  line-height: 1.3;
+}
+.legal-content h2 { font-size: 1.35rem; }
+.legal-content h3 { font-size: 1.15rem; }
+.legal-content h4, .legal-content h5 { font-size: 1rem; }
+.legal-content p { margin: 0.8em 0; }
+.legal-content div > p:first-child { margin-top: 0; }
+.legal-content ul, .legal-content ol { margin: 0.8em 0; padding-left: 1.5em; }
+.legal-content ul { list-style: disc; }
+.legal-content ol { list-style: decimal; }
+.legal-content li { margin: 0.3em 0; }
+.legal-content a { color: var(--color-primary-deep); text-decoration: underline; }
+.legal-content strong, .legal-content b { font-weight: 700; color: var(--color-ink); }
+.legal-content table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 0.85rem; }
+.legal-content th, .legal-content td { border: 1px solid var(--color-grout); padding: 0.5em 0.75em; text-align: left; vertical-align: top; }
+.legal-content th { background: var(--color-water-50, #f0f7fa); font-weight: 600; }
+.legal-content details { margin: 0.8em 0; border: 1px solid var(--color-grout); border-radius: 0.75rem; padding: 0.75em 1em; background: #fff; }
+.legal-content summary { cursor: pointer; font-weight: 600; color: var(--color-ink); }
+.legal-content input[type="checkbox"] { margin-right: 0.5em; }
+.legal-content img { max-width: 100%; height: auto; }
+.legal-content hr { border: none; border-top: 1px solid var(--color-grout); margin: 1.5em 0; }
