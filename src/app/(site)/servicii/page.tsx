@@ -25,7 +25,7 @@ const SERVICES = [
 export default function ServiciiPage() {
   return (
     <div className="depth-bg min-h-screen">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
+      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 py-14">
         <h1 className="font-display text-4xl font-bold tracking-tight text-ink">Servicii</h1>
         <p className="mt-3 text-slate max-w-xl">
           Nu vindem doar echipamente — le instalăm, le punem în funcțiune și le întreținem.

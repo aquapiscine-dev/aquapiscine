@@ -31,11 +31,12 @@ export default function ContactPage() {
           <button type="submit" className="btn-pill btn-primary px-8 py-3.5 text-sm">Trimite mesajul</button>
         </form>
 
-        <div className="mt-10 grid gap-px bg-grout border border-grout sm:grid-cols-3">
+        <div className="mt-10 grid gap-px bg-grout border border-grout sm:grid-cols-2 lg:grid-cols-4">
           {[
             ["Email", "contact@aquapiscine.ro"],
             ["Program", "Luni–Vineri, 09:00–18:00"],
-            ["Livrare", "Toată România"],
+            ["Livrare", "Toată România · ridicare gratuită din showroom"],
+            ["Adresă", "Șos. București-Domnești nr. 46, Domnești, Ilfov"],
           ].map(([t, d]) => (
             <div key={t} className="bg-white p-5">
               <div className="tile-legend">{t}</div>

@@ -32,6 +32,7 @@ export const produse: CollectionConfig = {
     { name: "price", type: "number", required: true, min: 0 },
     { name: "salePrice", type: "number", min: 0 },
     { name: "stock", type: "number", defaultValue: 0, min: 0 },
+    { name: "greutate", type: "number", min: 0, admin: { description: "Greutatea produsului în kg (din site-ul vechi)" } },
     { name: "inStock", type: "checkbox", defaultValue: true },
     { name: "availability", type: "text", admin: { description: "Ex: La comanda 2-3 saptamani" } },
     { name: "brand", type: "relationship", relationTo: "branduri" },

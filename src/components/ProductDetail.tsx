@@ -36,7 +36,7 @@ export async function ProductDetail({ product }: { product: Product }) {
 
   return (
     <div className="depth-bg min-h-screen">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
+      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 py-8">
         <nav className="font-cta text-xs text-slate mb-6" aria-label="Breadcrumb">
           <Link href="/" className="hover:text-primary-deep">Acasă</Link>
           <span className="mx-2">/</span>
@@ -120,6 +120,8 @@ export async function ProductDetail({ product }: { product: Product }) {
                   price,
                   image: allImages[0] ?? null,
                   slug: product.slug,
+                  weight: product.weight ?? null,
+                  categoryId: product.category_id ?? null,
                 }}
                 disabled={!inStock}
               />

@@ -60,7 +60,7 @@ export async function CatalogBrowser({
 
   return (
     <div className="depth-bg min-h-screen">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 py-10">
         <nav className="font-cta text-xs text-slate mb-4" aria-label="Breadcrumb">
           <Link href="/" className="hover:text-primary-deep">Acasă</Link>
           <span className="mx-2">/</span>

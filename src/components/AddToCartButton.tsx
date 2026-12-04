@@ -9,6 +9,9 @@ export type CartProduct = {
   price: number;
   image: string | null;
   slug: string;
+  weight?: number | null;
+  categoryId?: number | null;
+  qty?: number;
 };
 
 const CART_KEY = "aquapiscine_cart";
@@ -16,14 +19,24 @@ const CART_KEY = "aquapiscine_cart";
 export function getCart(): CartProduct[] {
   if (typeof window === "undefined") return [];
   try {
-    return JSON.parse(localStorage.getItem(CART_KEY) ?? "[]");
+    const raw = JSON.parse(localStorage.getItem(CART_KEY) ?? "[]") as CartProduct[];
+    return raw.map((i) => ({ ...i, qty: i.qty && i.qty > 0 ? i.qty : 1 }));
   } catch {
     return [];
   }
 }
 
+export function saveCart(items: CartProduct[]) {
+  localStorage.setItem(CART_KEY, JSON.stringify(items));
+  window.dispatchEvent(new Event("cart:updated"));
+}
+
 export function cartCount(): number {
-  return getCart().length;
+  return getCart().reduce((s, i) => s + (i.qty ?? 1), 0);
+}
+
+export function cartTotal(): number {
+  return getCart().reduce((s, i) => s + i.price * (i.qty ?? 1), 0);
 }
 
 export function AddToCartButton({ product, disabled }: { product: CartProduct; disabled?: boolean }) {
@@ -45,12 +58,10 @@ export function AddToCartButton({ product, disabled }: { product: CartProduct; d
         const cart = getCart();
         const existing = cart.find((i) => i.id === product.id);
         if (existing) {
-          // qty tracked separately — keep simple: replace
-          localStorage.setItem(CART_KEY, JSON.stringify(cart.map((i) => (i.id === product.id ? product : i))));
+          saveCart(cart.map((i) => (i.id === product.id ? { ...i, qty: (i.qty ?? 1) + 1 } : i)));
         } else {
-          localStorage.setItem(CART_KEY, JSON.stringify([...cart, product]));
+          saveCart([...cart, { ...product, qty: 1 }]);
         }
-        window.dispatchEvent(new Event("cart:updated"));
         setAdded(true);
         setTimeout(() => setAdded(false), 1600);
       }}

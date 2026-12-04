@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { getCategoryTree } from "@/lib/products";
 import { ProduseMenu } from "@/components/ProduseMenu";
+import { CartBadge } from "@/components/CartBadge";
 
 const NAV = [
   { href: "/produse", label: "Produse", hasDropdown: true },
@@ -23,7 +24,7 @@ export async function Header() {
     <header className="sticky top-0 z-50 bg-white">
       {/* TOP BAR — logo | search | auth + cart */}
       <div className="border-b border-grout">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-3">
+        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 py-3">
           <div className="flex items-center gap-4">
             {/* Logo */}
             <Link href="/" className="flex items-center shrink-0" aria-label="Aquapiscine — acasă">
@@ -70,16 +71,7 @@ export async function Header() {
               >
                 Înregistrează-te
               </Link>
-              <Link
-                href="/cos"
-                className="flex items-center gap-2 text-sm font-medium text-slate hover:text-primary-deep transition-colors"
-              >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-                </svg>
-                <span className="hidden sm:inline">0 produse</span>
-                <span className="text-slate/60">0,00 RON</span>
-              </Link>
+              <CartBadge />
             </div>
           </div>
         </div>
@@ -87,7 +79,7 @@ export async function Header() {
 
       {/* NAV BAR — dark navy */}
       <nav className="bg-navy text-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-11">
             {/* Produse + meniu categorii — click/tap, în afara containerului scrollabil ca să nu fie decupat */}
             <ProduseMenu categories={categories} />

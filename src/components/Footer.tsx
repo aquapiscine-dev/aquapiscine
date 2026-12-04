@@ -1,10 +1,11 @@
 import Link from "next/link";
 import Image from "next/image";
+import { SHOWROOM } from "@/lib/site";
 
 export function Footer() {
   return (
     <footer className="bg-navy text-white mt-0">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
+      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid gap-10 md:grid-cols-4">
           <div>
             <Image src="/logo.webp" alt="Aquapiscine" width={169} height={31} className="h-8 w-auto brightness-0 invert" />
@@ -33,10 +34,15 @@ export function Footer() {
           <div>
             <h3 className="font-display text-sm font-bold uppercase tracking-wider text-white/90">Contact</h3>
             <ul className="mt-4 space-y-2 text-sm text-white/60">
+              <li>
+                <a href={SHOWROOM.harta} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+                  {SHOWROOM.adresa}
+                </a>
+              </li>
               <li>contact@aquapiscine.ro</li>
               <li>Luni–Vineri: 09:00–18:00</li>
-              <li>Livrare în toată România</li>
-              <li>Plată online securizată (Netopia)</li>
+              <li>Livrare în toată România · ridicare gratuită din showroom</li>
+              <li>Plată online securizată (Plati.online)</li>
             </ul>
           </div>
         </div>

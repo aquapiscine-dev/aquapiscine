@@ -1,0 +1,125 @@
+import type { CollectionConfig } from "payload";
+
+export const comenzi: CollectionConfig = {
+  slug: "comenzi",
+  labels: { singular: "Comandă", plural: "Comenzi" },
+  admin: {
+    useAsTitle: "numarComanda",
+    defaultColumns: ["numarComanda", "email", "total", "statusPlata", "statusComanda", "createdAt"],
+  },
+  fields: [
+    {
+      name: "numarComanda",
+      type: "text",
+      required: true,
+      unique: true,
+      index: true,
+      admin: { description: "Ex: AQ-2026-0001" },
+    },
+    {
+      name: "client",
+      type: "relationship",
+      relationTo: "clienti",
+      admin: { description: "Clientul asociat (dacă s-a creat cont)" },
+    },
+    { name: "nume", type: "text", required: true },
+    { name: "email", type: "email", required: true, index: true },
+    { name: "telefon", type: "text" },
+    {
+      name: "produse",
+      type: "json",
+      required: true,
+      admin: { description: "[{id, sku, name, price, qty, total}]" },
+    },
+    { name: "subtotal", type: "number", required: true },
+    { name: "costLivrare", type: "number", defaultValue: 0 },
+    { name: "total", type: "number", required: true },
+    {
+      name: "livrare",
+      type: "group",
+      fields: [
+        {
+          name: "tip",
+          type: "select",
+          required: true,
+          options: [
+            { label: "Curier ColetOnline", value: "curier" },
+            { label: "Transport paletizat", value: "paletizat" },
+            { label: "Ridicare showroom", value: "ridicare" },
+          ],
+        },
+        { name: "adresa", type: "text" },
+        { name: "bloc", type: "text" },
+        { name: "apartament", type: "text" },
+        { name: "oras", type: "text" },
+        { name: "judet", type: "text" },
+        { name: "codPostal", type: "text" },
+        { name: "serviceId", type: "number", admin: { description: "ID serviciu ColetOnline" } },
+        { name: "curier", type: "text", admin: { description: "Ex: FanCourier — Standard" } },
+        { name: "greutate", type: "number", admin: { description: "Greutatea totală a coletului în kg" } },
+        { name: "awb", type: "text", admin: { description: "Număr AWB ColetOnline" } },
+        { name: "coletStatus", type: "text", admin: { description: "Status colet ColetOnline" } },
+        {
+          name: "coletActiune",
+          type: "ui",
+          admin: {
+            components: {
+              Field: "@/components/admin/GenereazaColetButton#GenereazaColetButton",
+            },
+          },
+        },
+      ],
+    },
+    {
+      name: "facturare",
+      type: "group",
+      fields: [
+        { name: "peFirma", type: "checkbox", label: "Factură pe firmă" },
+        { name: "denumire", type: "text" },
+        { name: "cui", type: "text" },
+        { name: "adresa", type: "text" },
+        { name: "judet", type: "text" },
+        { name: "codPostal", type: "text" },
+        { name: "registruComert", type: "text" },
+        { name: "iban", type: "text" },
+      ],
+    },
+    {
+      name: "plata",
+      type: "select",
+      required: true,
+      options: [
+        { label: "Card online (Plati.online)", value: "card" },
+        { label: "Transfer bancar", value: "transfer" },
+        { label: "Ramburs la livrare", value: "ramburs" },
+      ],
+      defaultValue: "card",
+    },
+    {
+      name: "statusComanda",
+      type: "select",
+      options: [
+        { label: "În așteptare plată", value: "asteptare-plata" },
+        { label: "Plătită", value: "plătită" },
+        { label: "În procesare", value: "in-procesare" },
+        { label: "Expediată", value: "expediata" },
+        { label: "Livrată", value: "livrata" },
+        { label: "Anulată", value: "anulata" },
+      ],
+      defaultValue: "asteptare-plata",
+    },
+    {
+      name: "statusPlata",
+      type: "select",
+      options: [
+        { label: "Neplătită", value: "neplatita" },
+        { label: "Plătită", value: "platita" },
+        { label: "Rambursată", value: "rambursata" },
+        { label: "Eșuată", value: "esuata" },
+      ],
+      defaultValue: "neplatita",
+    },
+    { name: "notite", type: "textarea", admin: { description: "Notițe interne" } },
+    { name: "notaClient", type: "textarea", admin: { description: "Observații client (ex: lift, interfon)" } },
+  ],
+};

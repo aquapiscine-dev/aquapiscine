@@ -3,7 +3,8 @@ import Image from "next/image";
 import { queryProducts, getCategoryTree, getCategorySubtreeIds } from "@/lib/products";
 import { ProductTile } from "@/components/ProductTile";
 import { HeroCategoryNav } from "@/components/HeroCategoryNav";
-import { Waterline } from "@/components/Waterline";
+import { HeroSlider } from "@/components/HeroSlider";
+import { DealsSection } from "@/components/DealsSection";
 
 export const dynamic = "force-dynamic";
 
@@ -23,7 +24,7 @@ export default async function HomePage() {
     <>
       {/* HERO — sidebar categorii stânga + banner dreapta */}
       <section className="bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
           <div className="grid lg:grid-cols-[280px_1fr] gap-6">
             {/* Sidebar categorii — stânga */}
             <aside className="border border-grout rounded-xl bg-white h-fit">
@@ -35,44 +36,29 @@ export default async function HomePage() {
               <HeroCategoryNav categories={categories.slice(0, 10)} />
             </aside>
 
-            {/* Banner hero — dreapta: text stânga + imagine dreapta */}
-            <div className="relative rounded-2xl overflow-hidden border border-grout grid md:grid-cols-2 bg-white">
-              <div className="bg-gradient-to-br from-navy via-[#123a7a] to-primary-deep p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
-                <p className="font-cta text-[11px] font-semibold uppercase tracking-[0.2em] text-white/60 mb-3">
-                  Echipamente · Piscine · Saune · Spa
-                </p>
-                <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-tight">
-                  Echipamente pentru<br />piscina ta
-                </h1>
-                <p className="mt-3 text-sm text-white/70 leading-relaxed max-w-sm hidden sm:block">
-                  Peste 1400 de produse de la producători verificați: filtrare, pompe de căldură, acoperiri, accesorii saună.
-                </p>
-                <div className="mt-5 flex flex-wrap gap-3">
-                  <Link
-                    href="/produse"
-                    className="btn-pill inline-flex bg-white text-navy px-6 py-3 text-sm font-semibold hover:bg-water-100 transition-colors"
-                  >
-                    Vezi catalogul →
-                  </Link>
-                  <Link
-                    href="/servicii"
-                    className="btn-pill inline-flex border border-white/30 text-white px-6 py-3 text-sm font-semibold hover:bg-white/10 transition-colors"
-                  >
-                    Servicii
-                  </Link>
-                </div>
-
-              </div>
-              <div className="relative bg-white flex items-center justify-center p-6 lg:p-10 min-h-[220px]">
-                <Image
-                  src="/uploads/products/x60/0.webp"
-                  alt="Kit de accesorii pentru saună"
-                  width={600}
-                  height={600}
-                  className="max-h-[280px] lg:max-h-[340px] w-auto object-contain"
-                />
-              </div>
-            </div>
+            {/* Slider hero — dreapta (imagini preluate de pe totalwater.ro, temporar) */}
+            <HeroSlider
+              slides={[
+                {
+                  img: "/uploads/bannere/image-1795014051921-811309223.webp",
+                  alt: "Echipamente pentru piscină",
+                  href: "/produse",
+                  cta: "Vezi catalogul",
+                },
+                {
+                  img: "/uploads/bannere/image-1795081233736-792852615.webp",
+                  alt: "Echipamente pentru piscină",
+                  href: "/categorie-produs/filtrare-piscina/",
+                  cta: "Filtrare și pompe",
+                },
+                {
+                  img: "/uploads/bannere/image-1793002071251-652541774.webp",
+                  alt: "Echipamente pentru piscină",
+                  href: "/categorie-produs/curatare-piscina/",
+                  cta: "Curățenie piscină",
+                },
+              ]}
+            />
           </div>
 
           {/* Trust badges — full width, în interiorul hero-ului */}
@@ -101,7 +87,7 @@ export default async function HomePage() {
 
       {/* CATEGORII — un rând orizontal cu scroll */}
       <section className="bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 py-10">
           <div className="flex items-end justify-between mb-5">
             <h2 className="font-display text-2xl font-bold tracking-tight text-ink">
               Cumpără pe categorii
@@ -146,10 +132,69 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* SERVICII — 3 carduri cu foto (imagini preluate de pe totalwater.ro, temporar) */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
+          <div className="flex items-end justify-between mb-6">
+            <div>
+              <p className="font-cta text-[11px] font-semibold uppercase tracking-[0.2em] text-primary-deep mb-1">Servicii</p>
+              <h2 className="font-display text-2xl font-bold tracking-tight text-ink">
+                Nu doar echipamente: ne ocupăm și de piscină
+              </h2>
+            </div>
+            <Link href="/servicii" className="font-cta text-sm font-medium text-primary-deep hover:underline shrink-0">
+              Toate serviciile →
+            </Link>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-3">
+            {[
+              {
+                img: "/uploads/servicii/piscina-exterior.jpg",
+                title: "Construcție piscine",
+                desc: "De la trasarea pe teren până la camera tehnică: structură, armătură, turnare și finisaje.",
+              },
+              {
+                img: "/uploads/servicii/placare-mozaic.png",
+                title: "Placare și finisaje",
+                desc: "Mozaic, gresie sau liner — finisaje premium aplicate de echipa noastră, cu garanție.",
+              },
+              {
+                img: "/uploads/servicii/intretinere-aspirare.png",
+                title: "Întreținere și mentenanță",
+                desc: "Contracte sezoniere: curățenie, control chimie apă, revizie pompe și filtre.",
+              },
+            ].map((s) => (
+              <Link
+                key={s.title}
+                href="/servicii"
+                className="group bg-white rounded-2xl overflow-hidden border border-grout hover:border-primary transition-colors flex flex-col"
+              >
+                <div className="relative aspect-[16/10] overflow-hidden bg-water-50">
+                  <Image
+                    src={s.img}
+                    alt={s.title}
+                    fill
+                    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="p-5 flex flex-col flex-1">
+                  <h3 className="font-display text-base font-bold text-ink group-hover:text-primary-deep transition-colors">{s.title}</h3>
+                  <p className="mt-1.5 text-sm text-slate leading-relaxed flex-1">{s.desc}</p>
+                  <span className="mt-3 font-cta text-sm font-semibold text-primary-deep group-hover:underline">
+                    Vezi detalii →
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ASPIRATOARE AUTOMATE — 12 produse, 6 pe rând */}
       {aspiratoare.length > 0 && (
         <section className="bg-water-50">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+          <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 py-10">
             <div className="flex items-end justify-between mb-5">
               <div>
                 <h2 className="font-display text-2xl font-bold tracking-tight text-ink">
@@ -174,7 +219,7 @@ export default async function HomePage() {
 
       {/* CPA — banner promo între secțiuni */}
       <section className="bg-navy text-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
             <h3 className="font-display text-xl font-bold">Echipamente profesionale pentru piscină</h3>
             <p className="mt-1 text-sm text-white/70">Peste 1400 de produse — pompe, filtre, tratamente, accesorii.</p>
@@ -185,10 +230,21 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* OFERTE SĂPTĂMÂNII — cu tab-uri pe categorii */}
+      <DealsSection
+        tabs={[
+          { label: "Liner și accesorii", slug: "liner-si-accesorii" },
+          { label: "Mozaic", slug: "mozaic" },
+          { label: "Țevi și fitinguri", slug: "tevi-si-fitinguri" },
+          { label: "Iluminare piscine", slug: "iluminare-piscine" },
+          { label: "Componente ABS", slug: "componente-abs" },
+        ]}
+      />
+
       {/* POMPE — 12 produse, 6 pe rând */}
       {pompe.length > 0 && (
         <section className="bg-white">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+          <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 py-10">
             <div className="flex items-end justify-between mb-5">
               <div>
                 <h2 className="font-display text-2xl font-bold tracking-tight text-ink">

@@ -8,6 +8,7 @@ export type Product = {
   price: number;
   sale_price: number | null;
   stock: number;
+  weight: number | null;
   in_stock: number;
   brand_id: number | null;
   category_id: number | null;
@@ -185,6 +186,22 @@ export async function brandsInCategory(ids: number[]): Promise<{ id: number; nam
     FROM products p JOIN brands b ON b.id = p.brand_id
     WHERE p.is_active = 1 AND p.category_id = ANY(${ids})
     GROUP BY b.id ORDER BY product_count DESC LIMIT 20`) as { id: number; name: string; slug: string; product_count: number }[];
+}
+
+// Produse din alte categorii decat cele din cos (recomandari)
+export async function recomandariProduse(excludeCatIds: number[], excludeIds: number[], limit = 6): Promise<Product[]> {
+  const sql = getSql();
+  const cats = excludeCatIds.filter((n) => Number.isFinite(n));
+  const ids = excludeIds.filter((n) => Number.isFinite(n));
+  return (await sql.unsafe(
+    `${PRODUCT_SELECT}
+     WHERE p.is_active = 1 AND p.in_stock = 1
+       AND p.id != ALL($1::int[])
+       AND (p.category_id IS NULL OR p.category_id != ALL($2::int[]))
+     ORDER BY (p.image_url IS NOT NULL) DESC, random()
+     LIMIT $3`,
+    [ids.length ? ids : [0], cats.length ? cats : [0], limit] as never[]
+  )) as unknown as Product[];
 }
 
 export async function getCategoryBySlug(slug: string) {
