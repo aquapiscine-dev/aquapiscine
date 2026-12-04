@@ -11,7 +11,7 @@ export function getSql(): postgres.Sql {
     if (!url) throw new Error("DATABASE_URL nu este setat");
     global.__sql = postgres(url, {
       ssl: "require",
-      max: 5,
+      max: 2,
       prepare: false,
       idle_timeout: 20,
       connect_timeout: 15,

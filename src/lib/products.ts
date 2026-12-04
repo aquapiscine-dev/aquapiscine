@@ -59,7 +59,9 @@ export type ProductFilters = {
   perPage?: number;
 };
 
-export async function queryProducts(f: ProductFilters = {}) {
+import { unstable_cache } from "next/cache";
+
+async function queryProductsUncached(f: ProductFilters = {}) {
   const sql = getSql();
   const { whereSql, params, order, page, perPage } = buildWhere(f);
 
@@ -79,6 +81,12 @@ export async function queryProducts(f: ProductFilters = {}) {
 
   return { products, total, page, perPage, totalPages: Math.max(1, Math.ceil(total / perPage)) };
 }
+
+export const queryProducts = unstable_cache(
+  async (f: ProductFilters = {}) => queryProductsUncached(f),
+  ["query-products"],
+  { revalidate: 300 }
+);
 
 function buildWhere(f: ProductFilters) {
   const where: string[] = ["p.is_active = 1"];
@@ -224,8 +232,6 @@ type CategoryRow = {
   product_count: number;
 };
 
-import { unstable_cache } from "next/cache";
-
 // Ierarhia reala aquapiscine: parinti cu copii + count produse in subtree
 export const getCategoryTree = unstable_cache(
   async (): Promise<CategoryNode[]> => {
@@ -310,7 +316,7 @@ export const getCategoryTree = unstable_cache(
 );
 
 // ID-urile categoriei + ale tuturor urmasilor (subtree)
-export async function getCategorySubtreeIds(slug: string): Promise<{ cat: Awaited<ReturnType<typeof getCategoryWithChildren>> & object; ids: number[] } | null> {
+async function getCategorySubtreeIdsUncached(slug: string): Promise<{ cat: Awaited<ReturnType<typeof getCategoryWithChildren>> & object; ids: number[] } | null> {
   const cat = await getCategoryWithChildren(slug);
   if (!cat) return null;
   const sql = getSql();
@@ -332,6 +338,12 @@ export async function getCategorySubtreeIds(slug: string): Promise<{ cat: Awaite
   }
   return { cat, ids };
 }
+
+export const getCategorySubtreeIds = unstable_cache(
+  async (slug: string) => getCategorySubtreeIdsUncached(slug),
+  ["category-subtree-ids"],
+  { revalidate: 3600 }
+);
 
 // Categorii copil dupa slug parinte (pentru pagini de categorie)
 export async function getCategoryWithChildren(slug: string) {

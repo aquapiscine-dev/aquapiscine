@@ -126,7 +126,7 @@ export async function ProductDetail({ product }: { product: Product }) {
                 disabled={!inStock}
               />
               <a
-                href={`https://wa.me/40772273503?text=${encodeURIComponent(`Bună, doresc să comand: ${product.name}`)}`}
+                href={`https://wa.me/40772286246?text=${encodeURIComponent(`Bună, doresc să comand: ${product.name}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-pill inline-flex items-center gap-2 px-6 py-3.5 text-xs font-semibold text-white transition-colors hover:brightness-95"
