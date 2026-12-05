@@ -247,6 +247,32 @@ export default async function HomePage() {
         </section>
       )}
 
+      {/* CPA — 2 carduri: Magazin / Servicii */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 pb-10">
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div className="rounded-2xl border border-grout bg-gradient-to-br from-white to-water-50 p-6 sm:p-8 flex flex-col">
+              <h3 className="font-display text-xl sm:text-2xl font-bold text-ink">Magazin</h3>
+              <p className="mt-2 text-sm text-slate leading-relaxed flex-1">
+                Caută echipamente: Pompe, filtre, încălzire, tratarea apei, liner, accesorii și multe altele.
+              </p>
+              <Link href="/produse" className="btn-pill btn-primary mt-5 inline-flex w-fit px-6 py-3 text-sm">
+                Vezi catalogul →
+              </Link>
+            </div>
+            <div className="rounded-2xl border border-grout bg-gradient-to-br from-white to-water-50 p-6 sm:p-8 flex flex-col">
+              <h3 className="font-display text-xl sm:text-2xl font-bold text-ink">Servicii</h3>
+              <p className="mt-2 text-sm text-slate leading-relaxed flex-1">
+                Construcție, renovare, întreținere și placare, executate de echipa AquaPiscine.
+              </p>
+              <Link href="/servicii" className="btn-pill btn-primary mt-5 inline-flex w-fit px-6 py-3 text-sm">
+                Vezi serviciile →
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* PRELATE ȘI DERULATOARE — 12 produse, 6 pe rând */}
       {prelate.length > 0 && (
         <section className="bg-white">

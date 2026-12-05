@@ -2,7 +2,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { buildConfig } from "payload";
 import { ro } from "@payloadcms/translations/languages/ro";
-import { sqliteAdapter } from "@payloadcms/db-sqlite";
+import { postgresAdapter } from "@payloadcms/db-postgres";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import sharp from "sharp";
 import { collections } from "./src/collections";
@@ -24,7 +24,13 @@ export default buildConfig({
   },
   secret: process.env.PAYLOAD_SECRET || "payload-dev-secret-change-me",
   typescript: { outputFile: path.resolve(dirname, "src/payload-types.ts") },
-  db: sqliteAdapter({ client: { url: "file:./payload.db" }, push: false }),
+  db: postgresAdapter({
+    push: false,
+    pool: {
+      connectionString: process.env.DATABASE_URL,
+    },
+    migrationDir: path.resolve(dirname, "src/migrations"),
+  }),
   sharp,
   endpoints: [
     {
