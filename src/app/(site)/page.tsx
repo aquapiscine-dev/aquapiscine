@@ -9,20 +9,29 @@ import { DealsSection } from "@/components/DealsSection";
 export const revalidate = 300;
 
 export default async function HomePage() {
-  const categories = await getCategoryTree();
-
-  const [aspirRes, pompeRes, prelateRes, kituriRes] = await Promise.all([
-    getCategorySubtreeIds("aspiratoare-automate"),
-    getCategorySubtreeIds("pompe-piscina"),
-    getCategorySubtreeIds("prelate-si-derulatoare"),
-    getCategorySubtreeIds("kituri-filtrare"),
-  ]);
-  const [{ products: pompe }, { products: aspiratoare }, { products: prelate }, { products: kituri }] = await Promise.all([
-    queryProducts({ categoryIds: pompeRes?.ids ?? [], perPage: 12, sort: "noutati" }),
-    queryProducts({ categoryIds: aspirRes?.ids ?? [], perPage: 12, sort: "noutati" }),
-    queryProducts({ categoryIds: prelateRes?.ids ?? [], perPage: 12, sort: "noutati" }),
-    queryProducts({ categoryIds: kituriRes?.ids ?? [], perPage: 12, sort: "noutati" }),
-  ]);
+  let categories: Awaited<ReturnType<typeof getCategoryTree>> = [];
+  let pompe: Awaited<ReturnType<typeof queryProducts>>["products"] = [];
+  let aspiratoare: typeof pompe = [];
+  let prelate: typeof pompe = [];
+  let kituri: typeof pompe = [];
+  try {
+    categories = await getCategoryTree();
+    const [aspirRes, pompeRes, prelateRes, kituriRes] = await Promise.all([
+      getCategorySubtreeIds("aspiratoare-automate"),
+      getCategorySubtreeIds("pompe-piscina"),
+      getCategorySubtreeIds("prelate-si-derulatoare"),
+      getCategorySubtreeIds("kituri-filtrare"),
+    ]);
+    [{ products: pompe }, { products: aspiratoare }, { products: prelate }, { products: kituri }] =
+      await Promise.all([
+        queryProducts({ categoryIds: pompeRes?.ids ?? [], perPage: 12, sort: "noutati" }),
+        queryProducts({ categoryIds: aspirRes?.ids ?? [], perPage: 12, sort: "noutati" }),
+        queryProducts({ categoryIds: prelateRes?.ids ?? [], perPage: 12, sort: "noutati" }),
+        queryProducts({ categoryIds: kituriRes?.ids ?? [], perPage: 12, sort: "noutati" }),
+      ]);
+  } catch (e) {
+    console.error("[homepage] DB indisponibil la build/runtime:", e);
+  }
 
   return (
     <>
