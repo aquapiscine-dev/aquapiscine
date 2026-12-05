@@ -253,6 +253,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true, numarComanda: comanda.numarComanda });
   } catch (err) {
     console.error("[command]", err);
-    return NextResponse.json({ ok: false, error: "Eroare la salvarea comenzii" }, { status: 500 });
+    const detail = err instanceof Error ? err.message : String(err);
+    return NextResponse.json({ ok: false, error: "Eroare la salvarea comenzii", detail }, { status: 500 });
   }
 }
