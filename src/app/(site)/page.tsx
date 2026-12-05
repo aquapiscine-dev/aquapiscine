@@ -14,6 +14,7 @@ export default async function HomePage() {
   let aspiratoare: typeof pompe = [];
   let prelate: typeof pompe = [];
   let kituri: typeof pompe = [];
+  if (process.env.NEXT_PHASE !== "phase-production-build") {
   try {
     categories = await getCategoryTree();
     const [aspirRes, pompeRes, prelateRes, kituriRes] = await Promise.all([
@@ -31,6 +32,7 @@ export default async function HomePage() {
       ]);
   } catch (e) {
     console.error("[homepage] DB indisponibil la build/runtime:", e);
+  }
   }
 
   return (

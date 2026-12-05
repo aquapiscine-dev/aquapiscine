@@ -20,10 +20,12 @@ const PHONES = [
 
 export async function Header() {
   let categories: Awaited<ReturnType<typeof getCategoryTree>> = [];
-  try {
-    categories = await getCategoryTree();
-  } catch {
-    // DB indisponibil la build — randam header fara categorii
+  if (process.env.NEXT_PHASE !== "phase-production-build") {
+    try {
+      categories = await getCategoryTree();
+    } catch {
+      // DB indisponibil — randam header fara categorii
+    }
   }
 
   return (
