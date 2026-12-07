@@ -10,6 +10,8 @@ export async function ProductDetail({ product }: { product: Product }) {
   const allImages = images.length ? images : product.image_url ? [product.image_url] : [];
   const price = product.sale_price ?? product.price;
   const inStock = product.in_stock === 1;
+  const isRola = product.pack_unit === "rola" && !!product.pack_m2 && product.pack_m2 > 0;
+  const packM2 = isRola ? Number(product.pack_m2) : 0;
 
   const { products: related } = await queryProducts({
     category: product.category_slug ?? undefined,
@@ -93,14 +95,31 @@ export async function ProductDetail({ product }: { product: Product }) {
               {product.name}
             </h1>
 
-            <div className="mt-5 flex items-baseline gap-3">
-              <span className="font-cta text-4xl font-bold text-ink">
-                {fmt(price)} <span className="text-lg font-medium text-slate">RON</span>
-              </span>
-              {product.sale_price != null && product.sale_price < product.price && (
-                <span className="font-cta text-lg text-slate line-through">{fmt(product.price)} RON</span>
-              )}
-            </div>
+            {isRola ? (
+              <div className="mt-5">
+                <div className="flex items-baseline gap-2">
+                  <span className="font-cta text-4xl font-bold text-ink">
+                    {fmt(price)} <span className="text-lg font-medium text-slate">RON</span>
+                  </span>
+                  <span className="font-cta text-sm text-slate">/ m² cu TVA</span>
+                  {product.sale_price != null && product.sale_price < product.price && (
+                    <span className="font-cta text-sm text-slate line-through">{fmt(product.price)} RON/m²</span>
+                  )}
+                </div>
+                <div className="mt-2 font-cta text-sm text-ink">
+                  1 rolă ({packM2} m²) = <span className="font-bold">{fmt(price * packM2)} RON</span>
+                </div>
+              </div>
+            ) : (
+              <div className="mt-5 flex items-baseline gap-3">
+                <span className="font-cta text-4xl font-bold text-ink">
+                  {fmt(price)} <span className="text-lg font-medium text-slate">RON</span>
+                </span>
+                {product.sale_price != null && product.sale_price < product.price && (
+                  <span className="font-cta text-lg text-slate line-through">{fmt(product.price)} RON</span>
+                )}
+              </div>
+            )}
 
             <div className="mt-3 flex items-center gap-4 font-cta text-sm">
               <span className={inStock ? "text-success font-medium" : "text-slate"}>
@@ -122,6 +141,8 @@ export async function ProductDetail({ product }: { product: Product }) {
                   slug: product.slug,
                   weight: product.weight ?? null,
                   categoryId: product.category_id ?? null,
+                  packUnit: product.pack_unit,
+                  packM2: product.pack_m2,
                 }}
                 disabled={!inStock}
               />

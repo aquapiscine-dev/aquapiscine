@@ -25,6 +25,8 @@ export type Product = {
   brand_slug: string | null;
   category_name: string | null;
   category_slug: string | null;
+  pack_unit: string | null;
+  pack_m2: number | null;
 };
 
 export type Category = {

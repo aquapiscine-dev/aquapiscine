@@ -13,6 +13,8 @@ type Suggestion = {
   sale_price: number | null;
   image_url: string | null;
   category_name: string | null;
+  pack_unit?: string | null;
+  pack_m2?: number | null;
 };
 
 const fmt = (n: number) =>
@@ -133,6 +135,7 @@ export function SearchBar() {
               </div>
               <div className="text-sm font-bold text-ink whitespace-nowrap">
                 {fmt(p.sale_price ?? p.price)}
+                {p.pack_unit === "rola" && <span className="text-[10px] font-normal text-slate">/m²</span>}
               </div>
             </Link>
           ))}

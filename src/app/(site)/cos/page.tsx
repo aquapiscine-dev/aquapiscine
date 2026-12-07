@@ -121,7 +121,7 @@ export default function CosPage() {
                   </div>
                   <div className="w-32 text-right font-cta text-sm text-slate">
                     {fmt(item.price)}
-                    <span className="hidden text-xs"> /buc</span>
+                    <span className="hidden text-xs"> /{item.packUnit === "rola" ? "rolă" : "buc"}</span>
                   </div>
                   <div className="flex w-36 flex-col items-end gap-1">
                     <span className="font-cta text-sm font-bold text-ink whitespace-nowrap">
@@ -158,7 +158,7 @@ export default function CosPage() {
                   <Link href={`/produse/${item.slug}`} className="font-display text-sm font-semibold text-ink line-clamp-2">
                     {item.name}
                   </Link>
-                  <div className="mt-1 font-cta text-xs text-slate">{fmt(item.price)} /buc</div>
+                  <div className="mt-1 font-cta text-xs text-slate">{fmt(item.price)} /{item.packUnit === "rola" ? "rolă" : "buc"}</div>
                   <div className="mt-auto flex items-center justify-between pt-2">
                     <div className="flex items-center gap-1">
                       <button type="button" onClick={() => setQty(item.id, qty - 1)} className="flex h-8 w-8 items-center justify-center rounded-lg border border-grout text-slate">−</button>

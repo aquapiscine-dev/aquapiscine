@@ -46,7 +46,17 @@ export function ProductTile({ product, index }: { product: Product; index?: numb
         </h3>
         <div className="mt-auto pt-2 flex items-end justify-between gap-2">
           <div>
-            {product.sale_price != null && product.sale_price < product.price ? (
+            {product.pack_unit === "rola" && product.pack_m2 ? (
+              <>
+                <span className="font-cta text-lg font-bold text-ink leading-none">
+                  {fmtPrice(product.sale_price != null && product.sale_price < product.price ? product.sale_price : product.price)} RON
+                </span>
+                <span className="font-cta text-[10px] text-slate">/m²</span>
+                <div className="mt-0.5 font-cta text-[11px] text-slate">
+                  1 rolă ({product.pack_m2} m²): {fmtPrice((product.sale_price ?? product.price) * Number(product.pack_m2))} RON
+                </div>
+              </>
+            ) : product.sale_price != null && product.sale_price < product.price ? (
               <>
                 <span className="font-cta text-lg font-bold text-sale leading-none">{fmtPrice(product.sale_price)} RON</span>
                 <span className="ml-1.5 font-cta text-xs text-slate line-through">{fmtPrice(product.price)}</span>

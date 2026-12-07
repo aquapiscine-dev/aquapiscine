@@ -12,7 +12,24 @@ export type CartProduct = {
   weight?: number | null;
   categoryId?: number | null;
   qty?: number;
+  packUnit?: string | null;
+  packM2?: number | null;
 };
+
+// Pentru produse vandute la pachet (ex. liner = 1 rola), transformam
+// produsul primit (cu pretul per m2) in unitatea reala de vanzare.
+export function inCartUnit(p: CartProduct): CartProduct {
+  if (p.packUnit !== "rola" || !p.packM2 || p.packM2 <= 0) return p;
+  const m2 = Number(p.packM2);
+  return {
+    ...p,
+    name: `${p.name} — rolă ${m2} m²`,
+    price: Math.round(p.price * m2 * 100) / 100,
+    weight: p.weight != null && p.weight > 0
+      ? (p.weight <= 5 ? Math.round(p.weight * m2 * 10) / 10 : Math.max(p.weight, 30))
+      : p.weight,
+  };
+}
 
 const CART_KEY = "aquapiscine_cart";
 
@@ -55,12 +72,13 @@ export function AddToCartButton({ product, disabled }: { product: CartProduct; d
       type="button"
       className="btn-pill btn-primary px-8 py-3.5 text-sm"
       onClick={() => {
+        const item = inCartUnit(product);
         const cart = getCart();
         const existing = cart.find((i) => i.id === product.id);
         if (existing) {
-          saveCart(cart.map((i) => (i.id === product.id ? { ...i, qty: (i.qty ?? 1) + 1 } : i)));
+          saveCart(cart.map((i) => (i.id === product.id ? { ...item, qty: (i.qty ?? 1) + 1 } : i)));
         } else {
-          saveCart([...cart, { ...product, qty: 1 }]);
+          saveCart([...cart, { ...item, qty: 1 }]);
         }
         setAdded(true);
         setTimeout(() => setAdded(false), 1600);

@@ -11,7 +11,7 @@ export async function GET(req: Request) {
     const sql = getSql();
     // Cautare simpla pe nume — fara JOIN pe categories (mai rapid)
     const products = await sql`
-      SELECT p.id, p.name, p.slug, p.price, p.sale_price, p.image_url
+      SELECT p.id, p.name, p.slug, p.price, p.sale_price, p.image_url, p.pack_unit, p.pack_m2
       FROM products p
       WHERE p.is_active = 1 AND p.in_stock = 1
         AND p.name ILIKE ${"%" + q + "%"}

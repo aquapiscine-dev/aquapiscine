@@ -5,7 +5,7 @@ import { hashParola, seteazaSesiune } from "@/lib/clientAuth";
 import { getSql } from "@/lib/db";
 import { estimatePrices, coletContent, type ColetAddress } from "@/lib/coleteonline";
 import { JUDETE, sectorBucuresti } from "@/lib/judete";
-import { greutateColet, estePaletizat, PRET_PALETIZAT_RON } from "@/lib/livrare";
+import { greutateColet, estePaletizat, greutateUnitara, PRET_PALETIZAT_RON } from "@/lib/livrare";
 
 const SENDER_COLET: ColetAddress = {
   countryCode: "RO",
@@ -125,15 +125,40 @@ export async function POST(req: Request) {
         total: Math.round(price * qty * 100) / 100,
       };
     });
-    const subtotal = Math.round(items.reduce((s: number, i: { total: number }) => s + i.total, 0) * 100) / 100;
 
-    // Greutatea reala din DB (produsele fara greutate => default 2 kg)
+    // Pretul real + greutatea reala din DB — clientul nu e sursa de adevar
+    // (produsele vandute la pachet, ex. liner = rola, se inmultesc cu pack_m2)
     const sql = getSql();
     const ids = items.map((i: { id: number }) => i.id).filter((id: number) => id > 0);
-    const weightRows = ids.length
-      ? ((await sql`SELECT id, weight FROM products WHERE id = ANY(${ids})`) as Array<{ id: number; weight: number | null }>)
+    const prodRows = ids.length
+      ? ((await sql`SELECT id, price, sale_price, weight, pack_unit, pack_m2 FROM products WHERE id = ANY(${ids})`) as Array<{
+          id: number;
+          price: number | null;
+          sale_price: number | null;
+          weight: number | null;
+          pack_unit: string | null;
+          pack_m2: number | null;
+        }>)
       : [];
-    const weightMap = new Map(weightRows.map((r) => [r.id, r.weight]));
+    const prodMap = new Map(prodRows.map((r) => [r.id, r]));
+
+    for (const i of items) {
+      const r = prodMap.get(i.id);
+      if (!r) continue;
+      const base = r.sale_price ?? r.price;
+      if (base == null) continue;
+      const unit =
+        r.pack_unit === "rola" && r.pack_m2 && r.pack_m2 > 0
+          ? Math.round(Number(base) * Number(r.pack_m2) * 100) / 100
+          : Number(base);
+      i.price = unit;
+      i.total = Math.round(unit * i.qty * 100) / 100;
+    }
+    const subtotalFinal = Math.round(items.reduce((s: number, i: { total: number }) => s + i.total, 0) * 100) / 100;
+
+    const weightMap = new Map(
+      prodRows.map((r) => [r.id, greutateUnitara(r.weight, r.pack_unit, r.pack_m2)]),
+    );
     const greutate = greutateColet(items.map((i: { id: number; qty: number }) => ({ weight: weightMap.get(i.id) ?? null, qty: i.qty })));
 
     if (livrare.tip === "curier" && estePaletizat(greutate)) {
@@ -158,7 +183,7 @@ export async function POST(req: Request) {
       curierNume = pret.curier;
     }
 
-    const total = Math.round((subtotal + costLivrareFinal) * 100) / 100;
+    const total = Math.round((subtotalFinal + costLivrareFinal) * 100) / 100;
 
     const payload = await getPayload({ config });
 
@@ -217,7 +242,7 @@ export async function POST(req: Request) {
         email: contact.email,
         telefon: contact.telefon,
         produse: items,
-        subtotal,
+        subtotal: subtotalFinal,
         costLivrare: costLivrareFinal,
         total,
         livrare: {
