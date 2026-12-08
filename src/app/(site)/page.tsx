@@ -183,7 +183,7 @@ export default async function HomePage() {
                 desc: "De la trasarea pe teren până la camera tehnică: structură, armătură, turnare și finisaje.",
               },
               {
-                img: "/uploads/servicii/placare-mozaic.png",
+                img: "/uploads/servicii/placare-aqua.png",
                 title: "Placare și finisaje",
                 desc: "Mozaic, gresie sau liner — finisaje premium aplicate de echipa noastră, cu garanție.",
               },
