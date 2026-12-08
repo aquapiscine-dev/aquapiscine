@@ -19,6 +19,19 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  // păstrează doar clipul activ rulând; restul pe pauză
+  useEffect(() => {
+    rootRef.current?.querySelectorAll("video").forEach((v, i) => {
+      if (i === index) {
+        v.currentTime = 0;
+        v.play().catch(() => {});
+      } else {
+        v.pause();
+      }
+    });
+  }, [index]);
 
   const go = useCallback((i: number) => {
     setIndex((i + slides.length) % slides.length);
@@ -45,6 +58,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
 
   return (
     <div
+      ref={rootRef}
       className="relative rounded-2xl overflow-hidden border border-grout bg-navy h-full min-h-[300px] lg:min-h-[380px]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -59,11 +73,18 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
             <video
               src={s.video}
               poster={s.img}
-              autoPlay
+              autoPlay={i === index}
               muted
-              loop
               playsInline
               preload={i === 0 ? "auto" : "metadata"}
+              onEnded={(e) => {
+                if (paused) {
+                  e.currentTarget.currentTime = 0;
+                  e.currentTarget.play().catch(() => {});
+                } else {
+                  setIndex((i + 1) % slides.length);
+                }
+              }}
               className="absolute inset-0 h-full w-full object-cover"
             />
           ) : (
