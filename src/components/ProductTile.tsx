@@ -98,7 +98,7 @@ export function ProductTile({ product, index }: { product: Product; index?: numb
       {/* buton cos — in afara link-ului */}
       <div className="px-4 pb-4 pt-3">
         <AddToCartButton
-          className="w-full justify-center"
+          className="w-full justify-center !px-3 !py-2.5 !text-xs sm:!py-3.5 sm:!text-sm whitespace-nowrap gap-1.5 [&_svg]:!w-4 [&_svg]:!h-4"
           disabled={!inStock}
           product={{
             id: product.id,

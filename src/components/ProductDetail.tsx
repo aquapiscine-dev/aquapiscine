@@ -6,6 +6,7 @@ import { AddToCartButton } from "@/components/AddToCartButton";
 import { Waterline } from "@/components/Waterline";
 import { pretVechi } from "@/lib/pret";
 import { ProductTabs } from "@/components/ProductTabs";
+import { SHOWROOM } from "@/lib/site";
 
 export async function ProductDetail({ product }: { product: Product }) {
   const images = safeJsonArray(product.images);
@@ -228,7 +229,7 @@ export async function ProductDetail({ product }: { product: Product }) {
                 <p className="mt-1.5 text-sm text-slate">
                   Poți ridica comanda din magazin.{" "}
                   <a
-                    href="https://www.google.com/maps/place/TOTALWATER/@44.4091631,26.1530087,14z/data=!4m6!3m5!1s0x40b1ff99935a9eab:0xcad74e51e6444456!8m2!3d44.4095852!4d26.1510387!16s%2Fg%2F11h2qtn4ld?entry=ttu&g_ep=EgoyMDI2MTAxOS4wIKXMDSoASAFQAw%3D%3D"
+                    href={SHOWROOM.harta}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-medium text-primary-deep hover:underline"
