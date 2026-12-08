@@ -53,26 +53,32 @@ export default async function HomePage() {
               <HeroCategoryNav categories={categories.slice(0, 10)} />
             </aside>
 
-            {/* Slider hero — dreapta (imagini preluate de pe totalwater.ro, temporar) */}
+            {/* Slider hero — dreapta (clipuri video proprii) */}
             <HeroSlider
               slides={[
                 {
-                  img: "/uploads/bannere/image-1795014051921-811309223.webp",
-                  alt: "Echipamente pentru piscină",
+                  img: "/uploads/bannere/pool1.webp",
+                  video: "/uploads/bannere/pool1.mp4",
+                  alt: "Piscină în curte privată",
                   href: "/produse",
                   cta: "Vezi catalogul",
+                  ms: 10000,
                 },
                 {
-                  img: "/uploads/bannere/image-1795081233736-792852615.webp",
-                  alt: "Echipamente pentru piscină",
+                  img: "/uploads/bannere/pool2.webp",
+                  video: "/uploads/bannere/pool2.mp4",
+                  alt: "Înot în piscină",
                   href: "/categorie-produs/filtrare-piscina/",
                   cta: "Filtrare și pompe",
+                  ms: 15000,
                 },
                 {
-                  img: "/uploads/bannere/image-1793002071251-652541774.webp",
-                  alt: "Echipamente pentru piscină",
+                  img: "/uploads/bannere/pool3.webp",
+                  video: "/uploads/bannere/pool3.mp4",
+                  alt: "Apa limpede în piscină",
                   href: "/categorie-produs/curatare-piscina/",
                   cta: "Curățenie piscină",
+                  ms: 14000,
                 },
               ]}
             />

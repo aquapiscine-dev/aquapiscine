@@ -6,9 +6,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 export type HeroSlide = {
   img: string;
+  video?: string;
   alt: string;
   href: string;
   cta?: string;
+  ms?: number;
 };
 
 const AUTOPLAY_MS = 6000;
@@ -24,14 +26,20 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
 
   useEffect(() => {
     if (paused || slides.length <= 1) return;
-    timer.current = setInterval(() => setIndex((i) => (i + 1) % slides.length), AUTOPLAY_MS);
+    timer.current = setInterval(
+      () => setIndex((i) => (i + 1) % slides.length),
+      slides[index].ms ?? AUTOPLAY_MS
+    );
     return () => { if (timer.current) clearInterval(timer.current); };
-  }, [paused, slides.length]);
+  }, [paused, slides, index]);
 
   const restart = () => {
     if (timer.current) clearInterval(timer.current);
     if (!paused && slides.length > 1) {
-      timer.current = setInterval(() => setIndex((i) => (i + 1) % slides.length), AUTOPLAY_MS);
+      timer.current = setInterval(
+        () => setIndex((i) => (i + 1) % slides.length),
+        slides[index].ms ?? AUTOPLAY_MS
+      );
     }
   };
 
@@ -43,18 +51,31 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
     >
       {slides.map((s, i) => (
         <div
-          key={s.img}
+          key={s.video ?? s.img}
           className={`absolute inset-0 transition-opacity duration-700 ${i === index ? "opacity-100 z-10" : "opacity-0 z-0"}`}
           aria-hidden={i !== index}
         >
-          <Image
-            src={s.img}
-            alt={s.alt}
-            fill
-            priority={i === 0}
-            sizes="(min-width: 1024px) 60vw, 100vw"
-            className="object-cover"
-          />
+          {s.video ? (
+            <video
+              src={s.video}
+              poster={s.img}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload={i === 0 ? "auto" : "metadata"}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          ) : (
+            <Image
+              src={s.img}
+              alt={s.alt}
+              fill
+              priority={i === 0}
+              sizes="(min-width: 1024px) 60vw, 100vw"
+              className="object-cover"
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
         </div>
       ))}
