@@ -77,6 +77,75 @@ body {
   transform: translateY(-3px);
 }
 
+/* Card standalone — colturi rotunjite + umbra albastra stratificata ("sub apa") */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-grout);
+  border-radius: 1rem;
+  box-shadow:
+    0 1px 2px rgba(13, 43, 110, 0.05),
+    0 6px 20px -8px rgba(13, 43, 110, 0.10);
+}
+.card-hover {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s, border-color 0.3s;
+}
+.card-hover:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-water-300);
+  box-shadow:
+    0 2px 4px rgba(13, 43, 110, 0.06),
+    0 16px 40px -12px rgba(20, 149, 233, 0.25);
+}
+
+/* Taburi tip segmented control — arata ca butoane, nu ca text */
+.seg-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--color-water-50);
+  border: 1px solid var(--color-grout);
+  border-radius: 14px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.seg-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: 10px;
+  font-family: var(--font-cta);
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--color-slate);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+.seg-tab:hover {
+  color: var(--color-primary-deep);
+  background: rgba(255, 255, 255, 0.7);
+}
+.seg-tab.active {
+  color: var(--color-ink);
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(13, 43, 110, 0.12), 0 4px 10px -3px rgba(13, 43, 110, 0.10);
+}
+.seg-tab .seg-badge {
+  background: var(--color-grout);
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--color-slate);
+  transition: background-color 0.2s, color 0.2s;
+}
+.seg-tab.active .seg-badge {
+  background: var(--color-primary);
+  color: #fff;
+}
+
 /* Buton pill brand */
 .btn-pill {
   display: inline-flex;
@@ -94,19 +163,37 @@ body {
   transform: translateY(1px);
 }
 .btn-primary {
-  background: var(--color-primary);
+  background: linear-gradient(135deg, #2aa8f7 0%, var(--color-primary) 55%, var(--color-primary-deep) 100%);
   color: #fff;
+  box-shadow:
+    0 1px 2px rgba(2, 97, 180, 0.35),
+    0 6px 18px -4px rgba(20, 149, 233, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s, filter 0.2s;
 }
 .btn-primary:hover {
-  background: var(--color-primary-deep);
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow:
+    0 2px 4px rgba(2, 97, 180, 0.35),
+    0 10px 26px -6px rgba(20, 149, 233, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(2, 97, 180, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 .btn-ghost {
   border: 1px solid var(--color-grout);
   color: var(--color-ink);
+  background: #fff;
+  transition: border-color 0.2s, color 0.2s, box-shadow 0.25s, transform 0.18s;
 }
 .btn-ghost:hover {
   border-color: var(--color-primary);
   color: var(--color-primary-deep);
+  box-shadow: 0 4px 14px -4px rgba(20, 149, 233, 0.3);
+  transform: translateY(-1px);
 }
 
 /* Legendă plăcuță (Roboto, date mici) */

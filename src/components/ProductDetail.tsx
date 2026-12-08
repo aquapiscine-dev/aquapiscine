@@ -5,6 +5,7 @@ import { ProductTile } from "@/components/ProductTile";
 import { AddToCartButton } from "@/components/AddToCartButton";
 import { Waterline } from "@/components/Waterline";
 import { pretVechi } from "@/lib/pret";
+import { ProductTabs } from "@/components/ProductTabs";
 
 export async function ProductDetail({ product }: { product: Product }) {
   const images = safeJsonArray(product.images);
@@ -267,36 +268,18 @@ export async function ProductDetail({ product }: { product: Product }) {
 
         {(cleanDescription || specs.length || documents.length) && (
           <>
-            <nav className="sticky top-[72px] z-20 mt-10 -mx-4 px-4 py-2 bg-white/90 backdrop-blur border-b border-grout sm:mx-0 sm:px-0 sm:border-0">
-              <ul className="flex gap-1 overflow-x-auto">
-                {[
-                  ["#descriere", "Descriere", 0],
-                  ["#specificatii", "Specificații", specs.length],
-                  ["#documente", "Manuale și documente", documents.length],
-                ]
-                  .filter(([id, , count]) => (id === "#descriere" ? !!cleanDescription : (count as number) > 0))
-                  .map(([href, label, count]) => (
-                    <li key={href as string}>
-                      <a
-                        href={href as string}
-                        className="flex items-center gap-1.5 rounded-xl px-4 min-h-11 text-sm font-semibold text-navy hover:bg-water-50 hover:text-primary-deep transition-colors"
-                      >
-                        {label as string}
-                        {(count as number) > 0 && (
-                          <span className="rounded-full bg-grout px-1.5 text-xs font-bold tabular-nums text-slate">
-                            {count as number}
-                          </span>
-                        )}
-                      </a>
-                    </li>
-                  ))}
-              </ul>
-            </nav>
+            <ProductTabs
+              tabs={[
+                ...(cleanDescription ? [{ id: "#descriere", label: "Descriere", count: 0 }] : []),
+                ...(specs.length ? [{ id: "#specificatii", label: "Specificații", count: specs.length }] : []),
+                ...(documents.length ? [{ id: "#documente", label: "Manuale și documente", count: documents.length }] : []),
+              ]}
+            />
 
             {statChips.length > 0 && (
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-8">
                 {statChips.map((s) => (
-                  <div key={s.k} className="tile p-4 text-center">
+                  <div key={s.k} className="card card-hover p-4 text-center">
                     <strong className="block font-display text-xl font-bold text-primary-deep">{s.v}</strong>
                     <span className="block text-xs text-slate mt-1">{s.k}</span>
                   </div>
@@ -307,7 +290,7 @@ export async function ProductDetail({ product }: { product: Product }) {
             {cleanDescription && (
               <section id="descriere" className="mt-10 scroll-mt-28">
                 <h2 className="font-display text-2xl font-bold tracking-tight text-ink mb-4">Descriere</h2>
-                <div className="tile p-6 sm:p-8">
+                <div className="card p-6 sm:p-8">
                   <div className="product-desc" dangerouslySetInnerHTML={{ __html: cleanDescription }} />
                 </div>
               </section>
@@ -316,13 +299,13 @@ export async function ProductDetail({ product }: { product: Product }) {
             {specs.length > 0 && (
               <section id="specificatii" className="mt-10 scroll-mt-28">
                 <h2 className="font-display text-2xl font-bold tracking-tight text-ink mb-4">Specificații</h2>
-                <div className="tile p-6 sm:p-8">
-                  <table className="specs w-full border-collapse">
+                <div className="card overflow-hidden">
+                  <table className="w-full border-collapse">
                     <tbody>
-                      {specs.map((s) => (
-                        <tr key={s.k}>
-                          <th className="text-left font-semibold text-ink bg-water-50 border border-grout px-3 py-2 whitespace-nowrap">{s.k}</th>
-                          <td className="border border-grout px-3 py-2">{s.v}</td>
+                      {specs.map((s, i) => (
+                        <tr key={s.k} className={i % 2 ? "bg-water-50/50" : ""}>
+                          <th className="text-left font-semibold text-ink border-b border-grout px-5 py-3 align-top sm:whitespace-nowrap w-[38%]">{s.k}</th>
+                          <td className="border-b border-grout px-5 py-3 text-slate">{s.v}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -341,10 +324,10 @@ export async function ProductDetail({ product }: { product: Product }) {
                         href={d.url}
                         target="_blank"
                         rel="noopener"
-                        className="tile flex items-center justify-between gap-3 p-4 hover:border-primary transition-colors"
+                        className="card card-hover flex items-center justify-between gap-3 p-4"
                       >
                         <span className="font-semibold text-ink text-sm">{d.label}</span>
-                        <span className="shrink-0 rounded-lg bg-primary px-3 py-1.5 text-xs font-bold text-white">Descarcă</span>
+                        <span className="btn-pill btn-primary shrink-0 px-3.5 py-1.5 !text-[11px] !normal-case !tracking-normal">Descarcă</span>
                       </a>
                     </li>
                   ))}
