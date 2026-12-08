@@ -14,6 +14,7 @@ export default async function HomePage() {
   let aspiratoare: typeof pompe = [];
   let prelate: typeof pompe = [];
   let kituri: typeof pompe = [];
+  let solutii: typeof pompe = [];
   if (process.env.NEXT_PHASE !== "phase-production-build") {
   try {
     categories = await getCategoryTree();
@@ -23,12 +24,13 @@ export default async function HomePage() {
       getCategorySubtreeIds("prelate-si-derulatoare"),
       getCategorySubtreeIds("kituri-filtrare"),
     ]);
-    [{ products: pompe }, { products: aspiratoare }, { products: prelate }, { products: kituri }] =
+    [{ products: pompe }, { products: aspiratoare }, { products: prelate }, { products: kituri }, { products: solutii }] =
       await Promise.all([
         queryProducts({ categoryIds: pompeRes?.ids ?? [], perPage: 12, sort: "noutati" }),
         queryProducts({ categoryIds: aspirRes?.ids ?? [], perPage: 12, sort: "noutati" }),
         queryProducts({ categoryIds: prelateRes?.ids ?? [], perPage: 12, sort: "noutati" }),
         queryProducts({ categoryIds: kituriRes?.ids ?? [], perPage: 12, sort: "noutati" }),
+        queryProducts({ categoryIds: [154], perPage: 12, sort: "noutati" }),
       ]);
   } catch (e) {
     console.error("[homepage] DB indisponibil la build/runtime:", e);
@@ -327,6 +329,32 @@ export default async function HomePage() {
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-px bg-grout border border-grout">
               {kituri.map((p, i) => (
+                <div key={p.id} className="bg-white">
+                  <ProductTile product={p} index={i} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* SOLUȚII DE ÎNTREȚINERE — 12 produse, 6 pe rând */}
+      {solutii.length > 0 && (
+        <section className="bg-white">
+          <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 py-10">
+            <div className="flex items-end justify-between mb-5">
+              <div>
+                <h2 className="font-display text-2xl font-bold tracking-tight text-ink">
+                  Soluții de întreținere
+                </h2>
+                <p className="mt-1 text-sm text-slate">Clor, corectori de pH, algicid, floculant — tot ce trebuie pentru o apă limpede.</p>
+              </div>
+              <Link href="/categorie-produs/substante-pentru-tratare/" className="font-cta text-sm font-medium text-primary-deep hover:underline shrink-0">
+                Vezi toate →
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-px bg-grout border border-grout">
+              {solutii.map((p, i) => (
                 <div key={p.id} className="bg-white">
                   <ProductTile product={p} index={i} />
                 </div>
