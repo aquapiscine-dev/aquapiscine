@@ -92,15 +92,23 @@ export async function Header() {
             </div>
 
             {/* Phones — right side */}
-            <div className="hidden lg:flex items-center gap-4 text-xs">
-              {PHONES.map((p, i) => (
-                <div key={i} className="flex items-center gap-2">
-                  <svg className="w-3.5 h-3.5 text-white/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                  </svg>
-                  <span className="text-white/60">{p.label}</span>
-                  <span className="font-medium text-white">{p.number}</span>
-                </div>
+            <div className="hidden lg:flex items-center gap-5">
+              {PHONES.map((p) => (
+                <a
+                  key={p.number}
+                  href={`tel:+4${p.number.replace(/\s/g, "")}`}
+                  className="group flex items-center gap-2.5"
+                >
+                  <span className="grid h-8 w-8 place-items-center rounded-full border border-white/40 transition-colors group-hover:border-white group-hover:bg-white/10">
+                    <svg className="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                    </svg>
+                  </span>
+                  <span className="leading-tight">
+                    <span className="block text-[10px] font-semibold tracking-widest text-white/50">{p.label}</span>
+                    <span className="block text-[13px] font-bold text-white">{p.number}</span>
+                  </span>
+                </a>
               ))}
             </div>
           </div>
