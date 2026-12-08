@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState, useEffect, useRef, useCallback } from "react";
+import { pretVechi } from "@/lib/pret";
 
 type Suggestion = {
   id: number;
@@ -136,6 +137,9 @@ export function SearchBar() {
               <div className="text-sm font-bold text-ink whitespace-nowrap">
                 {fmt(p.sale_price ?? p.price)}
                 {p.pack_unit === "rola" && <span className="text-[10px] font-normal text-slate">/m²</span>}
+                {(p.sale_price == null || p.sale_price >= p.price) && (
+                  <span className="ml-1 text-[11px] font-normal text-slate line-through">{fmt(pretVechi(p.price))}</span>
+                )}
               </div>
             </Link>
           ))}

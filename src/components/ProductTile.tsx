@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Product } from "@/lib/products";
+import { pretVechi } from "@/lib/pret";
 
 function fmtPrice(v: number | null | undefined) {
   if (v == null) return "—";
@@ -52,6 +53,9 @@ export function ProductTile({ product, index }: { product: Product; index?: numb
                   {fmtPrice(product.sale_price != null && product.sale_price < product.price ? product.sale_price : product.price)} RON
                 </span>
                 <span className="font-cta text-[10px] text-slate">/m²</span>
+                {product.sale_price == null || product.sale_price >= product.price ? (
+                  <span className="ml-1.5 font-cta text-xs text-slate line-through">{fmtPrice(pretVechi(product.price))}</span>
+                ) : null}
                 <div className="mt-0.5 font-cta text-[11px] text-slate">
                   1 rolă ({product.pack_m2} m²): {fmtPrice((product.sale_price ?? product.price) * Number(product.pack_m2))} RON
                 </div>
@@ -62,7 +66,10 @@ export function ProductTile({ product, index }: { product: Product; index?: numb
                 <span className="ml-1.5 font-cta text-xs text-slate line-through">{fmtPrice(product.price)}</span>
               </>
             ) : (
-              <span className="font-cta text-lg font-bold text-ink leading-none">{fmtPrice(product.price)} RON</span>
+              <>
+                <span className="font-cta text-lg font-bold text-ink leading-none">{fmtPrice(product.price)} RON</span>
+                <span className="ml-1.5 font-cta text-xs text-slate line-through">{fmtPrice(pretVechi(product.price))}</span>
+              </>
             )}
           </div>
           <span

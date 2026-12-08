@@ -4,6 +4,7 @@ import { queryProducts, type Product } from "@/lib/products";
 import { ProductTile } from "@/components/ProductTile";
 import { AddToCartButton } from "@/components/AddToCartButton";
 import { Waterline } from "@/components/Waterline";
+import { pretVechi } from "@/lib/pret";
 
 export async function ProductDetail({ product }: { product: Product }) {
   const images = safeJsonArray(product.images);
@@ -102,8 +103,10 @@ export async function ProductDetail({ product }: { product: Product }) {
                     {fmt(price)} <span className="text-lg font-medium text-slate">RON</span>
                   </span>
                   <span className="font-cta text-sm text-slate">/ m² cu TVA</span>
-                  {product.sale_price != null && product.sale_price < product.price && (
+                  {product.sale_price != null && product.sale_price < product.price ? (
                     <span className="font-cta text-sm text-slate line-through">{fmt(product.price)} RON/m²</span>
+                  ) : (
+                    <span className="font-cta text-sm text-slate line-through">{fmt(pretVechi(price))} RON/m²</span>
                   )}
                 </div>
                 <div className="mt-2 font-cta text-sm text-ink">
@@ -115,8 +118,10 @@ export async function ProductDetail({ product }: { product: Product }) {
                 <span className="font-cta text-4xl font-bold text-ink">
                   {fmt(price)} <span className="text-lg font-medium text-slate">RON</span>
                 </span>
-                {product.sale_price != null && product.sale_price < product.price && (
+                {product.sale_price != null && product.sale_price < product.price ? (
                   <span className="font-cta text-lg text-slate line-through">{fmt(product.price)} RON</span>
+                ) : (
+                  <span className="font-cta text-lg text-slate line-through">{fmt(pretVechi(product.price))} RON</span>
                 )}
               </div>
             )}
