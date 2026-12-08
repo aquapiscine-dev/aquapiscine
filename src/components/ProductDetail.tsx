@@ -32,10 +32,21 @@ export async function ProductDetail({ product }: { product: Product }) {
           img: ["src", "alt", "width", "height"],
           td: ["colspan", "rowspan"],
           th: ["colspan", "rowspan"],
+          table: ["class"],
+          ul: ["class"],
         },
         allowedSchemes: ["http", "https", "mailto"],
       })
     : null;
+
+  const specs = product.specs ?? [];
+  const documents = product.documents ?? [];
+  // carduri cu cifre mari — prioritate metricilor cheie, apoi orice spec cu valoare numerica+unitate
+  const isNum = (s: { v: string }) => /^\d+([.,]\d+)?([–\-\/]\d+([.,]\d+)?)?\s*[a-zA-Zµ³%°/"'ħ²]+/.test(s.v);
+  const statChips = [
+    ...specs.filter((s) => /debit|putere|volum|presiune|capacitate|diametru|greutate/i.test(s.k) && isNum(s)),
+    ...specs.filter((s) => !/debit|putere|volum|presiune|capacitate|diametru|greutate/i.test(s.k) && isNum(s)),
+  ].slice(0, 4);
 
   return (
     <div className="depth-bg min-h-screen">
@@ -254,13 +265,93 @@ export async function ProductDetail({ product }: { product: Product }) {
           </div>
         </div>
 
-        {cleanDescription && (
-          <section className="mt-14">
-            <h2 className="font-display text-2xl font-bold tracking-tight text-ink mb-4">Descriere</h2>
-            <div className="tile p-6 sm:p-8">
-              <div className="product-desc" dangerouslySetInnerHTML={{ __html: cleanDescription }} />
-            </div>
-          </section>
+        {(cleanDescription || specs.length || documents.length) && (
+          <>
+            <nav className="sticky top-[72px] z-20 mt-10 -mx-4 px-4 py-2 bg-white/90 backdrop-blur border-b border-grout sm:mx-0 sm:px-0 sm:border-0">
+              <ul className="flex gap-1 overflow-x-auto">
+                {[
+                  ["#descriere", "Descriere", 0],
+                  ["#specificatii", "Specificații", specs.length],
+                  ["#documente", "Manuale și documente", documents.length],
+                ]
+                  .filter(([id, , count]) => (id === "#descriere" ? !!cleanDescription : (count as number) > 0))
+                  .map(([href, label, count]) => (
+                    <li key={href as string}>
+                      <a
+                        href={href as string}
+                        className="flex items-center gap-1.5 rounded-xl px-4 min-h-11 text-sm font-semibold text-navy hover:bg-water-50 hover:text-primary-deep transition-colors"
+                      >
+                        {label as string}
+                        {(count as number) > 0 && (
+                          <span className="rounded-full bg-grout px-1.5 text-xs font-bold tabular-nums text-slate">
+                            {count as number}
+                          </span>
+                        )}
+                      </a>
+                    </li>
+                  ))}
+              </ul>
+            </nav>
+
+            {statChips.length > 0 && (
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-8">
+                {statChips.map((s) => (
+                  <div key={s.k} className="tile p-4 text-center">
+                    <strong className="block font-display text-xl font-bold text-primary-deep">{s.v}</strong>
+                    <span className="block text-xs text-slate mt-1">{s.k}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {cleanDescription && (
+              <section id="descriere" className="mt-10 scroll-mt-28">
+                <h2 className="font-display text-2xl font-bold tracking-tight text-ink mb-4">Descriere</h2>
+                <div className="tile p-6 sm:p-8">
+                  <div className="product-desc" dangerouslySetInnerHTML={{ __html: cleanDescription }} />
+                </div>
+              </section>
+            )}
+
+            {specs.length > 0 && (
+              <section id="specificatii" className="mt-10 scroll-mt-28">
+                <h2 className="font-display text-2xl font-bold tracking-tight text-ink mb-4">Specificații</h2>
+                <div className="tile p-6 sm:p-8">
+                  <table className="specs w-full border-collapse">
+                    <tbody>
+                      {specs.map((s) => (
+                        <tr key={s.k}>
+                          <th className="text-left font-semibold text-ink bg-water-50 border border-grout px-3 py-2 whitespace-nowrap">{s.k}</th>
+                          <td className="border border-grout px-3 py-2">{s.v}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            )}
+
+            {documents.length > 0 && (
+              <section id="documente" className="mt-10 scroll-mt-28">
+                <h2 className="font-display text-2xl font-bold tracking-tight text-ink mb-4">Manuale și documente</h2>
+                <ul className="grid sm:grid-cols-2 gap-3">
+                  {documents.map((d) => (
+                    <li key={d.url}>
+                      <a
+                        href={d.url}
+                        target="_blank"
+                        rel="noopener"
+                        className="tile flex items-center justify-between gap-3 p-4 hover:border-primary transition-colors"
+                      >
+                        <span className="font-semibold text-ink text-sm">{d.label}</span>
+                        <span className="shrink-0 rounded-lg bg-primary px-3 py-1.5 text-xs font-bold text-white">Descarcă</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </>
         )}
 
         {relatedFiltered.length > 0 && (

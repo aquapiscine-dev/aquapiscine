@@ -27,6 +27,8 @@ export type Product = {
   category_slug: string | null;
   pack_unit: string | null;
   pack_m2: number | null;
+  specs: { k: string; v: string }[] | null;
+  documents: { label: string; url: string }[] | null;
 };
 
 export type Category = {

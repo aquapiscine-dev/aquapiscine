@@ -151,6 +151,10 @@ body {
 .product-desc img { max-width: 100%; height: auto; }
 .product-desc table { border-collapse: collapse; width: 100%; margin: 1em 0; }
 .product-desc td, .product-desc th { border: 1px solid var(--color-grout); padding: 0.5em 0.75em; }
+.product-desc table.specs th { text-align: left; font-weight: 600; color: var(--color-ink); background: var(--color-water-50); white-space: nowrap; }
+.product-desc table.specs tr:nth-child(even) td { background: #fafbfc; }
+.product-desc ul.docs { list-style: none; padding-left: 0; }
+.product-desc ul.docs li { margin: 0.35em 0; }
 
 /* Pagini legale — continut copiat de pe vechiul site (HTML cu inline styles) */
 .legal-content {
