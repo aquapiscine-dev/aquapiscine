@@ -47,24 +47,30 @@ export async function Header() {
               />
             </Link>
 
-            {/* Search bar — centered */}
-            <div className="flex-1 max-w-xl mx-4 min-w-0">
+            {/* Search bar — ocupa tot spatiul liber intre logo si zona dreapta */}
+            <div className="flex-1 mx-4 lg:mx-8 min-w-0">
               <SearchBar />
             </div>
 
-            {/* Auth + cart */}
-            <div className="flex items-center gap-3 shrink-0">
+            {/* Auth + cart — icon deasupra, label dedesubt */}
+            <div className="flex items-center gap-5 shrink-0">
               <Link
                 href="/cont/login"
-                className="hidden sm:inline text-sm font-medium text-slate hover:text-primary-deep transition-colors"
+                className="hidden md:flex flex-col items-center gap-0.5 text-primary-deep hover:text-primary-dark transition-colors"
               >
-                Conectează-te
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.7} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+                <span className="text-[11px] font-medium leading-none">Conectează-te</span>
               </Link>
               <Link
                 href="/cont/register"
-                className="hidden sm:inline text-sm font-medium text-slate hover:text-primary-deep transition-colors"
+                className="hidden md:flex flex-col items-center gap-0.5 text-primary-deep hover:text-primary-dark transition-colors"
               >
-                Înregistrează-te
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.7} d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+                </svg>
+                <span className="text-[11px] font-medium leading-none">Înregistrează-te</span>
               </Link>
               <CartBadge />
             </div>
@@ -79,8 +85,8 @@ export async function Header() {
             {/* Produse + meniu categorii — click/tap, în afara containerului scrollabil ca să nu fie decupat */}
             <ProduseMenu categories={categories} />
 
-            {/* Left nav — scroll orizontal pe mobil */}
-            <div className="flex items-center gap-1 overflow-x-auto min-w-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {/* Nav central — centrat frumos intre Produse si telefoane */}
+            <div className="flex-1 flex items-center lg:justify-center gap-1 overflow-x-auto min-w-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {NAV.slice(1).map((item) => (
                 <Link
                   key={item.href}

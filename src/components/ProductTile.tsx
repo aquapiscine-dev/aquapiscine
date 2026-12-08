@@ -62,8 +62,8 @@ export function ProductTile({ product, index }: { product: Product; index?: numb
             {product.name}
           </h3>
 
-          {/* pret */}
-          <div className="mt-3 flex items-baseline gap-2 flex-wrap">
+          {/* pret — impins la baza ca butoanele sa stea pe aceeasi linie */}
+          <div className="mt-auto pt-3 flex items-baseline gap-2 flex-wrap">
             {esteRola ? (
               <>
                 <span className="font-display text-[22px] font-extrabold text-primary-deep leading-none">

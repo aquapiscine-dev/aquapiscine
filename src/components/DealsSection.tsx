@@ -51,7 +51,7 @@ export function DealsSection({ tabs }: { tabs: { label: string; slug?: string; m
     <section className="bg-white py-12 lg:py-16 border-t border-grout">
       <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-          <h2 className="font-display text-2xl lg:text-3xl font-bold tracking-tight text-ink">
+          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-ink">
             Oferte săptămânii
           </h2>
           <div className="flex flex-wrap gap-2">

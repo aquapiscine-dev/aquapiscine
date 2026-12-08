@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { queryProducts, getCategoryTree, listBrands, type ProductFilters } from "@/lib/products";
 import { ProductTile } from "@/components/ProductTile";
+import { MobileFilterSheet } from "@/components/MobileFilterSheet";
+import { SortSelect } from "@/components/SortSelect";
 
 type SP = Record<string, string | string[] | undefined>;
 
@@ -41,13 +43,17 @@ export async function CatalogBrowser({
   const activeCategory = filters.category;
   const activeBrand = filters.brand;
 
+  // parintele activ: categoria activa poate fi parinte sau copil
+  const activeParent = categories.find(
+    (c) => c.slug === activeCategory || c.children.some((k) => k.slug === activeCategory)
+  );
+
   const pageLink = (p: number) => {
     const params = new URLSearchParams();
     for (const [k, v] of Object.entries(sp)) {
       const s = one(v as string | string[] | undefined);
       if (s && k !== "page") params.set(k, s);
     }
-    // /magazin pastreaza formatul vechi /magazin/page/N/ (ca pe WooCommerce)
     if (basePath === "/magazin") {
       const qs = params.toString();
       return `/magazin/page/${p}/${qs ? `?${qs}` : ""}`;
@@ -57,6 +63,170 @@ export async function CatalogBrowser({
   };
 
   const homeLink = basePath === "/magazin" ? "/magazin/" : basePath;
+
+  // link fara un anumit parametru (pentru chips-urile de filtre active)
+  const withoutParam = (key: string) => {
+    const params = new URLSearchParams();
+    for (const [k, v] of Object.entries(sp)) {
+      const s = one(v as string | string[] | undefined);
+      if (s && k !== key && k !== "page") params.set(k, s);
+    }
+    const qs = params.toString();
+    return `${basePath}${qs ? `?${qs}` : ""}`;
+  };
+
+  // chips-uri filtre active
+  const activeChips: { label: string; href: string }[] = [];
+  if (filters.q) activeChips.push({ label: `„${filters.q}"`, href: withoutParam("q") });
+  if (filters.category) {
+    const catName = categories.flatMap((c) => [c, ...c.children]).find((c) => c.slug === filters.category)?.name ?? filters.category;
+    activeChips.push({ label: catName, href: withoutParam("category") });
+  }
+  if (activeBrand && !lockedBrand) {
+    const b = brands.find((x) => x.slug === activeBrand);
+    activeChips.push({ label: b?.name ?? activeBrand, href: withoutParam("brand") });
+  }
+  if (filters.minPrice != null || filters.maxPrice != null) {
+    const lo = filters.minPrice != null ? `${filters.minPrice}` : "0";
+    const hi = filters.maxPrice != null ? `${filters.maxPrice}` : "∞";
+    activeChips.push({ label: `${lo} – ${hi} RON`, href: filters.minPrice != null ? withoutParam("min") : withoutParam("max") });
+  }
+  if (filters.inStock) activeChips.push({ label: "Doar în stoc", href: withoutParam("stoc") });
+
+  // parametrii curenti pt SortSelect
+  const currentParams: Record<string, string> = {};
+  for (const [k, v] of Object.entries(sp)) {
+    const s = one(v);
+    if (s && k !== "page") currentParams[k] = s;
+  }
+
+  // continutul filtrelor — folosit in sidebar (desktop) si drawer (mobil)
+  const filterContent = (
+    <>
+      <form method="GET" action={basePath} className="space-y-5">
+        {filters.sort ? <input type="hidden" name="sort" value={filters.sort} /> : null}
+        {activeBrand ? <input type="hidden" name="brand" value={activeBrand} /> : null}
+
+        <div>
+          <h3 className="font-display text-xs font-bold uppercase tracking-widest text-ink mb-2">Căutare</h3>
+          <input
+            type="search"
+            name="q"
+            defaultValue={filters.q ?? ""}
+            placeholder="Nume, SKU…"
+            className="w-full h-10 rounded-lg border border-grout bg-white px-3 text-sm focus:outline-none focus:border-primary"
+          />
+        </div>
+
+        <div>
+          <h3 className="font-display text-xs font-bold uppercase tracking-widest text-ink mb-2">Preț (RON)</h3>
+          <div className="flex items-center gap-2">
+            <input
+              type="number"
+              name="min"
+              defaultValue={filters.minPrice ?? ""}
+              placeholder="Min"
+              min={0}
+              className="w-full h-10 rounded-lg border border-grout bg-white px-3 text-sm focus:outline-none focus:border-primary"
+            />
+            <span className="text-slate text-sm">–</span>
+            <input
+              type="number"
+              name="max"
+              defaultValue={filters.maxPrice ?? ""}
+              placeholder="Max"
+              min={0}
+              className="w-full h-10 rounded-lg border border-grout bg-white px-3 text-sm focus:outline-none focus:border-primary"
+            />
+          </div>
+        </div>
+
+        <label className="flex items-center gap-2.5 text-sm text-ink cursor-pointer select-none">
+          <input type="checkbox" name="stoc" value="1" defaultChecked={filters.inStock} className="h-4 w-4 accent-[#1495e9]" />
+          Doar produse în stoc
+        </label>
+
+        <button type="submit" className="btn-pill btn-primary w-full py-3 text-sm">
+          Aplică filtrele
+        </button>
+        {activeChips.length > 0 && (
+          <Link href={homeLink} className="block text-center font-cta text-xs text-slate hover:text-primary-deep">
+            Resetează tot ({activeChips.length} active)
+          </Link>
+        )}
+      </form>
+
+      <div>
+        <h3 className="font-display text-xs font-bold uppercase tracking-widest text-ink mb-2">Categorii</h3>
+        <ul className="space-y-0.5">
+          <li>
+            <Link
+              href={homeLink}
+              className={`block text-sm py-1 ${!activeCategory ? "text-primary-deep font-semibold" : "text-slate hover:text-primary-deep"}`}
+            >
+              Toate produsele
+            </Link>
+          </li>
+          {categories.map((c) => {
+            const deschis = activeParent?.id === c.id;
+            return (
+              <li key={c.id}>
+                <Link
+                  href={`/categorie-produs/${c.slug}/`}
+                  className={`flex items-center justify-between text-sm py-1.5 font-semibold ${
+                    activeCategory === c.slug ? "text-primary-deep" : "text-ink hover:text-primary-deep"
+                  }`}
+                >
+                  <span>
+                    {c.name}
+                    <span className="ml-1 text-xs font-normal text-slate/50">({c.product_count})</span>
+                  </span>
+                  {deschis && <span className="text-[10px] text-primary-deep">▾</span>}
+                </Link>
+                {/* copiii doar pt parintele activ — lista ramane scurta */}
+                {deschis && (
+                  <ul className="ml-3 mb-2 border-l-2 border-water-100 pl-3 space-y-0.5">
+                    {c.children.map((k) => (
+                      <li key={k.id}>
+                        <Link
+                          href={`/categorie-produs/${c.slug}/${k.slug}/`}
+                          className={`block text-[13px] py-1 ${
+                            activeCategory === k.slug ? "text-primary-deep font-semibold" : "text-slate hover:text-primary-deep"
+                          }`}
+                        >
+                          {k.name}
+                          <span className="ml-1 text-xs text-slate/50">({k.product_count})</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      <div>
+        <h3 className="font-display text-xs font-bold uppercase tracking-widest text-ink mb-2">Branduri</h3>
+        <div className="flex flex-wrap gap-1.5">
+          {brands.slice(0, 20).map((b) => (
+            <Link
+              key={b.id}
+              href={lockedBrand ? `/brand/${b.slug}/` : `${basePath}?brand=${b.slug}`}
+              className={`font-cta text-[11px] px-2.5 py-1 rounded-full border transition-colors ${
+                activeBrand === b.slug
+                  ? "bg-primary text-white border-primary"
+                  : "border-grout bg-white text-slate hover:border-primary hover:text-primary-deep"
+              }`}
+            >
+              {b.name}
+            </Link>
+          ))}
+        </div>
+      </div>
+    </>
+  );
 
   return (
     <div className="depth-bg min-h-screen">
@@ -68,149 +238,48 @@ export async function CatalogBrowser({
         </nav>
 
         <div className="flex flex-col lg:flex-row gap-8">
-          {/* Filtre */}
-          <aside className="lg:w-64 shrink-0">
-            <div className="lg:sticky lg:top-24 space-y-6">
-              <form method="GET" action={basePath} className="space-y-5">
-                {filters.q ? <input type="hidden" name="q" value={filters.q} /> : null}
-                {filters.sort ? <input type="hidden" name="sort" value={filters.sort} /> : null}
-                {filters.brand ? <input type="hidden" name="brand" value={filters.brand} /> : null}
-
-                <div>
-                  <h3 className="font-display text-xs font-bold uppercase tracking-widest text-ink mb-2">Căutare</h3>
-                  <input
-                    type="search"
-                    name="q"
-                    defaultValue={filters.q ?? ""}
-                    placeholder="Nume, SKU…"
-                    className="w-full h-9 rounded-lg border border-grout bg-white px-3 text-sm focus:outline-none focus:border-primary"
-                  />
-                </div>
-
-                <div>
-                  <h3 className="font-display text-xs font-bold uppercase tracking-widest text-ink mb-2">Preț (RON)</h3>
-                  <div className="flex items-center gap-2">
-                    <input
-                      type="number"
-                      name="min"
-                      defaultValue={filters.minPrice ?? ""}
-                      placeholder="Min"
-                      min={0}
-                      className="w-full h-9 rounded-lg border border-grout bg-white px-3 text-sm focus:outline-none focus:border-primary"
-                    />
-                    <span className="text-slate text-sm">–</span>
-                    <input
-                      type="number"
-                      name="max"
-                      defaultValue={filters.maxPrice ?? ""}
-                      placeholder="Max"
-                      min={0}
-                      className="w-full h-9 rounded-lg border border-grout bg-white px-3 text-sm focus:outline-none focus:border-primary"
-                    />
-                  </div>
-                </div>
-
-                <label className="flex items-center gap-2 text-sm text-ink cursor-pointer">
-                  <input type="checkbox" name="stoc" value="1" defaultChecked={filters.inStock} className="accent-[#1495e9]" />
-                  Doar în stoc
-                </label>
-
-                <button type="submit" className="btn-pill btn-primary w-full py-2.5 text-xs">
-                  Aplică filtrele
-                </button>
-                <Link href={homeLink} className="block text-center font-cta text-xs text-slate hover:text-primary-deep">
-                  Resetează
-                </Link>
-              </form>
-
-              <div>
-                <h3 className="font-display text-xs font-bold uppercase tracking-widest text-ink mb-2">Categorii</h3>
-                <ul className="space-y-1 max-h-80 overflow-y-auto pr-1">
-                  <li>
-                    <Link
-                      href={homeLink}
-                      className={`block text-sm py-1 ${!activeCategory ? "text-primary-deep font-semibold" : "text-slate hover:text-primary-deep"}`}
-                    >
-                      Toate ({total})
-                    </Link>
-                  </li>
-                  {categories.flatMap((c) => [
-                    <li key={`p-${c.id}`}>
-                      <Link
-                        href={`/categorie-produs/${c.slug}/`}
-                        className={`block text-sm py-1 font-semibold ${activeCategory === c.slug ? "text-primary-deep" : "text-ink hover:text-primary-deep"}`}
-                      >
-                        {c.name}
-                        <span className="ml-1 text-xs text-slate/50">({c.product_count})</span>
-                      </Link>
-                    </li>,
-                    ...c.children.map((k) => (
-                      <li key={`c-${k.id}`} className="pl-3">
-                        <Link
-                          href={`/categorie-produs/${c.slug}/${k.slug}/`}
-                          className={`block text-[13px] py-0.5 ${activeCategory === k.slug ? "text-primary-deep font-semibold" : "text-slate hover:text-primary-deep"}`}
-                        >
-                          {k.name}
-                          <span className="ml-1 text-xs text-slate/50">({k.product_count})</span>
-                        </Link>
-                      </li>
-                    )),
-                  ])}
-                </ul>
-              </div>
-
-              <div>
-                <h3 className="font-display text-xs font-bold uppercase tracking-widest text-ink mb-2">Branduri</h3>
-                <div className="flex flex-wrap gap-1.5">
-                  {brands.slice(0, 20).map((b) => (
-                    <Link
-                      key={b.id}
-                      href={lockedBrand ? `/brand/${b.slug}/` : `${basePath}?brand=${b.slug}`}
-                      className={`font-cta text-[11px] px-2.5 py-1 rounded-full border transition-colors ${
-                        activeBrand === b.slug
-                          ? "bg-primary text-white border-primary"
-                          : "border-grout bg-white text-slate hover:border-primary hover:text-primary-deep"
-                      }`}
-                    >
-                      {b.name}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
+          {/* Filtre — doar desktop */}
+          <aside className="hidden lg:block lg:w-64 shrink-0">
+            <div className="lg:sticky lg:top-24 space-y-6">{filterContent}</div>
           </aside>
 
           {/* Listing */}
           <div className="flex-1 min-w-0">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
               <div>
                 <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-ink">
                   {filters.q ? `Rezultate pentru „${filters.q}"` : (title ?? "Toate produsele")}
                 </h1>
                 <p className="font-cta text-sm text-slate mt-1">{total.toLocaleString("ro-RO")} produse</p>
               </div>
-              <form method="GET" action={basePath} className="flex items-center gap-2">
-                {filters.q ? <input type="hidden" name="q" value={filters.q} /> : null}
-                {filters.category ? <input type="hidden" name="category" value={filters.category} /> : null}
-                {filters.brand ? <input type="hidden" name="brand" value={filters.brand} /> : null}
-                {filters.minPrice != null ? <input type="hidden" name="min" value={filters.minPrice} /> : null}
-                {filters.maxPrice != null ? <input type="hidden" name="max" value={filters.maxPrice} /> : null}
-                {filters.inStock ? <input type="hidden" name="stoc" value="1" /> : null}
-                <label htmlFor="sort" className="font-cta text-xs text-slate">Sortează:</label>
-                <select
-                  id="sort"
-                  name="sort"
-                  defaultValue={filters.sort}
-                  className="h-9 rounded-lg border border-grout bg-white px-2 text-sm focus:outline-none focus:border-primary"
-                >
-                  <option value="noutati">Cele mai noi</option>
-                  <option value="price-asc">Preț crescător</option>
-                  <option value="price-desc">Preț descrescător</option>
-                  <option value="name">Nume A–Z</option>
-                </select>
-                <button type="submit" className="btn-pill btn-ghost px-4 py-2 text-xs">OK</button>
-              </form>
+              <div className="flex items-center gap-3">
+                <div className="lg:hidden">
+                  <MobileFilterSheet activeCount={activeChips.length}>{filterContent}</MobileFilterSheet>
+                </div>
+                <SortSelect basePath={basePath} params={currentParams} sort={filters.sort ?? "noutati"} />
+              </div>
             </div>
+
+            {/* chips filtre active */}
+            {activeChips.length > 0 && (
+              <div className="flex flex-wrap items-center gap-2 mb-5">
+                {activeChips.map((chip) => (
+                  <Link
+                    key={chip.label}
+                    href={chip.href}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 border border-primary/25 px-3 py-1.5 text-xs font-semibold text-primary-deep hover:bg-primary/20 transition-colors"
+                  >
+                    {chip.label}
+                    <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                  </Link>
+                ))}
+                <Link href={homeLink} className="text-xs text-slate hover:text-primary-deep underline underline-offset-2">
+                  Șterge toate
+                </Link>
+              </div>
+            )}
 
             {products.length === 0 ? (
               <div className="tile p-12 text-center">
@@ -236,7 +305,6 @@ export async function CatalogBrowser({
                       <Link href={pageLink(page - 1)} className="btn-pill btn-ghost px-4 py-2 text-xs">← Înapoi</Link>
                     )}
                     {Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
-                      // fereastră simplă în jurul paginii curente
                       const start = Math.max(1, Math.min(page - 3, totalPages - 6));
                       const p = start + i;
                       if (p > totalPages) return null;

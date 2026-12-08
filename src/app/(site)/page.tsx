@@ -119,9 +119,10 @@ export default async function HomePage() {
       <section className="bg-white">
         <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 py-10">
           <div className="flex items-end justify-between mb-5">
-            <h2 className="font-display text-2xl font-bold tracking-tight text-ink">
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">
               Cumpără pe categorii
             </h2>
+            <span className="hidden sm:block mx-5 mb-2 h-px flex-1 bg-gradient-to-r from-primary/30 via-primary/15 to-transparent" aria-hidden="true" />
             <Link href="/produse" className="font-cta text-sm font-medium text-primary-deep hover:underline shrink-0">
               Toate produsele →
             </Link>
@@ -136,10 +137,11 @@ export default async function HomePage() {
           <div className="flex items-end justify-between mb-6">
             <div>
               <p className="font-cta text-[11px] font-semibold uppercase tracking-[0.2em] text-primary-deep mb-1">Servicii</p>
-              <h2 className="font-display text-2xl font-bold tracking-tight text-ink">
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">
                 Nu doar echipamente: ne ocupăm și de piscină
               </h2>
             </div>
+            <span className="hidden sm:block mx-5 mb-2 h-px flex-1 bg-gradient-to-r from-primary/30 via-primary/15 to-transparent" aria-hidden="true" />
             <Link href="/servicii" className="font-cta text-sm font-medium text-primary-deep hover:underline shrink-0">
               Toate serviciile →
             </Link>
@@ -195,11 +197,12 @@ export default async function HomePage() {
           <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 py-10">
             <div className="flex items-end justify-between mb-5">
               <div>
-                <h2 className="font-display text-2xl font-bold tracking-tight text-ink">
+                <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">
                   Pompe de filtrare
                 </h2>
                 <p className="mt-1 text-sm text-slate">Pompe de circulație, dozatoare și de caldă — cele mai căutate modele.</p>
               </div>
+              <span className="hidden sm:block mx-5 mb-2 h-px flex-1 bg-gradient-to-r from-primary/30 via-primary/15 to-transparent" aria-hidden="true" />
               <Link href="/categorie-produs/filtrare-piscina/pompe-piscina/" className="font-cta text-sm font-medium text-primary-deep hover:underline shrink-0">
                 Vezi toate →
               </Link>
@@ -221,11 +224,12 @@ export default async function HomePage() {
           <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 py-10">
             <div className="flex items-end justify-between mb-5">
               <div>
-                <h2 className="font-display text-2xl font-bold tracking-tight text-ink">
+                <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">
                   Aspiratoare automate
                 </h2>
                 <p className="mt-1 text-sm text-slate">Roboți pentru curățenia piscinei — Zodiac, Dolphin și alții.</p>
               </div>
+              <span className="hidden sm:block mx-5 mb-2 h-px flex-1 bg-gradient-to-r from-primary/30 via-primary/15 to-transparent" aria-hidden="true" />
               <Link href="/categorie-produs/curatare-piscina/aspiratoare-automate/" className="font-cta text-sm font-medium text-primary-deep hover:underline shrink-0">
                 Vezi toate →
               </Link>
@@ -273,11 +277,12 @@ export default async function HomePage() {
           <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 py-10">
             <div className="flex items-end justify-between mb-5">
               <div>
-                <h2 className="font-display text-2xl font-bold tracking-tight text-ink">
+                <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">
                   Prelate și derulatoare
                 </h2>
                 <p className="mt-1 text-sm text-slate">Acoperiri și sisteme de rulare pentru piscină.</p>
               </div>
+              <span className="hidden sm:block mx-5 mb-2 h-px flex-1 bg-gradient-to-r from-primary/30 via-primary/15 to-transparent" aria-hidden="true" />
               <Link href="/categorie-produs/prelate-si-derulatoare/" className="font-cta text-sm font-medium text-primary-deep hover:underline shrink-0">
                 Vezi toate →
               </Link>
@@ -299,11 +304,12 @@ export default async function HomePage() {
           <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 py-10">
             <div className="flex items-end justify-between mb-5">
               <div>
-                <h2 className="font-display text-2xl font-bold tracking-tight text-ink">
+                <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">
                   Kituri de filtrare
                 </h2>
                 <p className="mt-1 text-sm text-slate">Sisteme complete de filtrare pentru piscina ta.</p>
               </div>
+              <span className="hidden sm:block mx-5 mb-2 h-px flex-1 bg-gradient-to-r from-primary/30 via-primary/15 to-transparent" aria-hidden="true" />
               <Link href="/categorie-produs/kituri-filtrare/" className="font-cta text-sm font-medium text-primary-deep hover:underline shrink-0">
                 Vezi toate →
               </Link>
@@ -325,11 +331,12 @@ export default async function HomePage() {
           <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 py-10">
             <div className="flex items-end justify-between mb-5">
               <div>
-                <h2 className="font-display text-2xl font-bold tracking-tight text-ink">
+                <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">
                   Soluții de întreținere
                 </h2>
                 <p className="mt-1 text-sm text-slate">Clor, corectori de pH, algicid, floculant — tot ce trebuie pentru o apă limpede.</p>
               </div>
+              <span className="hidden sm:block mx-5 mb-2 h-px flex-1 bg-gradient-to-r from-primary/30 via-primary/15 to-transparent" aria-hidden="true" />
               <Link href="/categorie-produs/substante-pentru-tratare/" className="font-cta text-sm font-medium text-primary-deep hover:underline shrink-0">
                 Vezi toate →
               </Link>
