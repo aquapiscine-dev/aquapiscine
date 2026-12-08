@@ -6,7 +6,6 @@ import { postgresAdapter } from "@payloadcms/db-postgres";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import sharp from "sharp";
 import { collections } from "./src/collections";
-import { creeazaColetDacaEsteCazul } from "./src/lib/colet";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -32,26 +31,4 @@ export default buildConfig({
     migrationDir: path.resolve(dirname, "src/migrations"),
   }),
   sharp,
-  endpoints: [
-    {
-      path: "/colet/generate",
-      method: "post",
-      handler: async (req) => {
-        // doar admini autentificati (utilizatori Payload)
-        if (!req.user || req.user.collection !== "users") {
-          return Response.json({ ok: false, error: "Neautorizat" }, { status: 401 });
-        }
-        try {
-          const body = (await req.json?.()) ?? {};
-          const id = Number(body.id);
-          if (!id) return Response.json({ ok: false, error: "ID comandă lipsă" }, { status: 400 });
-          const result = await creeazaColetDacaEsteCazul(req.payload, id);
-          return Response.json(result, { status: result.ok ? 200 : 400 });
-        } catch (e) {
-          console.error("[colet/generate]", e);
-          return Response.json({ ok: false, error: "Eroare la generarea coletului" }, { status: 500 });
-        }
-      },
-    },
-  ],
 });

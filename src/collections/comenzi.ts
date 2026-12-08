@@ -43,7 +43,7 @@ export const comenzi: CollectionConfig = {
           type: "select",
           required: true,
           options: [
-            { label: "Curier ColetOnline", value: "curier" },
+            { label: "Curier", value: "curier" },
             { label: "Transport paletizat", value: "paletizat" },
             { label: "Ridicare showroom", value: "ridicare" },
           ],
@@ -54,20 +54,9 @@ export const comenzi: CollectionConfig = {
         { name: "oras", type: "text" },
         { name: "judet", type: "text" },
         { name: "codPostal", type: "text" },
-        { name: "serviceId", type: "number", admin: { description: "ID serviciu ColetOnline" } },
-        { name: "curier", type: "text", admin: { description: "Ex: FanCourier — Standard" } },
+        { name: "curier", type: "text", admin: { description: "Curierul ales manual (ex: FanCourier — Standard)" } },
         { name: "greutate", type: "number", admin: { description: "Greutatea totală a coletului în kg" } },
-        { name: "awb", type: "text", admin: { description: "Număr AWB ColetOnline" } },
-        { name: "coletStatus", type: "text", admin: { description: "Status colet ColetOnline" } },
-        {
-          name: "coletActiune",
-          type: "ui",
-          admin: {
-            components: {
-              Field: "@/components/admin/GenereazaColetButton#GenereazaColetButton",
-            },
-          },
-        },
+        { name: "awb", type: "text", admin: { description: "Număr AWB (completat manual după generare)" } },
       ],
     },
     {

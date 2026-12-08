@@ -5,7 +5,8 @@ import { SHOWROOM } from "@/lib/site";
 
 // POST /api/shipping/estimate
 // Body: { judet, oras, adresa, bloc, apartament, codPostal, greutate, continut? }
-// Returneaza lista de curieri ColetOnline cu preturi.
+// Returneaza un singur pret: cel mai mare tarif dintre curierii ColetOnline disponibili
+// (clientul nu alege curierul — AWB-ul se creeaza manual in backend).
 
 const SENDER: ColetAddress = {
   countryCode: "RO",
@@ -81,10 +82,12 @@ export async function POST(req: Request) {
       content,
     });
 
-    if (!result.ok) {
+    if (!result.ok || result.options.length === 0) {
       return NextResponse.json({ ok: false, error: result.error ?? "Nu s-a putut calcula livrarea. Verifică datele adresei." });
     }
-    return NextResponse.json({ ok: true, options: result.options });
+    // Pretul afisat = cel mai mare tarif dintre curierii disponibili (marja pe livrare)
+    const pretMax = Math.max(...result.options.map((o) => o.price));
+    return NextResponse.json({ ok: true, pret: Math.round(pretMax * 100) / 100 });
   } catch (e) {
     console.error("[shipping/estimate]", e);
     return NextResponse.json({ ok: false, error: "Eroare la estimarea livrării." }, { status: 500 });

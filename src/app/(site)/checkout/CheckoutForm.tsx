@@ -11,7 +11,6 @@ import { greutateColet, estePaletizat, PRET_PALETIZAT_RON } from "@/lib/livrare"
 const fmt = (n: number) =>
   `${n.toLocaleString("ro-RO", { minimumFractionDigits: 2 })} RON`;
 
-type CurierOptiune = { serviceId: number; courierName: string; serviceName: string; price: number };
 
 const inputCls =
   "w-full rounded-lg border border-grout bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-slate/50 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20";
@@ -50,8 +49,7 @@ export function CheckoutForm() {
   const [judet, setJudet] = useState("");
   const [codPostal, setCodPostal] = useState("");
   const [notaClient, setNotaClient] = useState("");
-  const [curierOptiuni, setCurierOptiuni] = useState<CurierOptiune[]>([]);
-  const [curierSelectat, setCurierSelectat] = useState<number | null>(null);
+  const [pretCurier, setPretCurier] = useState<number | null>(null);
   const [estimareLoading, setEstimareLoading] = useState(false);
   const [estimareError, setEstimareError] = useState<string | null>(null);
 
@@ -85,12 +83,10 @@ export function CheckoutForm() {
   );
   const greutate = useMemo(() => greutateColet(items ?? []), [items]);
   const paletizat = estePaletizat(greutate);
-  const curierPret = curierOptiuni.find((o) => o.serviceId === curierSelectat)?.price ?? 0;
   const costLivrare =
     livrareTip === "ridicare" ? 0
     : livrareTip === "paletizat" ? PRET_PALETIZAT_RON
-    : curierSelectat != null ? curierPret
-    : 0;
+    : pretCurier ?? 0;
   const total = subtotal + costLivrare;
 
   // Greutatea decide metoda de livrare: >25kg => paletizat (implicit), altfel curier ColetOnline
@@ -106,8 +102,7 @@ export function CheckoutForm() {
 
   // Orice modificare a adresei invalideaza estimarea
   useEffect(() => {
-    setCurierOptiuni([]);
-    setCurierSelectat(null);
+    setPretCurier(null);
     setEstimareError(null);
   }, [adresa, oras, judet, codPostal, bloc, apartament, greutate]);
 
@@ -181,8 +176,8 @@ export function CheckoutForm() {
       setError("Completează adresa de livrare (strada, orașul, județul).");
       return;
     }
-    if (livrareTip === "curier" && !curierSelectat) {
-      setError("Alege un curier din lista de mai jos.");
+    if (livrareTip === "curier" && pretCurier == null) {
+      setError("Calculează costul livrării pentru a continua.");
       return;
     }
     if (peFirma && (!fDenumire.trim() || !fCui.trim())) {
@@ -220,7 +215,6 @@ export function CheckoutForm() {
             oras: oras.trim(),
             judet,
             codPostal: codPostal.trim(),
-            serviceId: curierSelectat ?? undefined,
           },
           facturare: peFirma
             ? {
@@ -316,7 +310,7 @@ export function CheckoutForm() {
                 {([
                   ...(paletizat
                     ? [{ v: "paletizat" as const, t: "Transport paletizat", d: `Peste 25 kg · +${PRET_PALETIZAT_RON} RON` }]
-                    : [{ v: "curier" as const, t: "Curier la adresă", d: "ColetOnline — preț calculat la alegerea curierului" }]),
+                    : [{ v: "curier" as const, t: "Curier la adresă", d: "Preț calculat pe baza adresei de livrare" }]),
                   { v: "ridicare" as const, t: "Ridicare din showroom", d: `${SHOWROOM.adresaScurt} · gratuit` },
                 ]).map((o) => (
                   <button
@@ -376,8 +370,7 @@ export function CheckoutForm() {
                     onClick={async () => {
                       setEstimareLoading(true);
                       setEstimareError(null);
-                      setCurierOptiuni([]);
-                      setCurierSelectat(null);
+                      setPretCurier(null);
                       try {
                         const res = await fetch("/api/shipping/estimate", {
                           method: "POST",
@@ -388,14 +381,10 @@ export function CheckoutForm() {
                           }),
                         });
                         const data = await res.json();
-                        if (!res.ok || !data.ok) {
+                        if (!res.ok || !data.ok || data.pret == null) {
                           setEstimareError(data.error ?? "Nu s-a putut calcula livrarea.");
                         } else {
-                          const opts = data.options ?? [];
-                          setCurierOptiuni(opts);
-                          // implicit cel mai ieftin curier (lista e sortata dupa pret)
-                          if (opts.length > 0) setCurierSelectat(opts[0].serviceId);
-                          if (opts.length === 0) setEstimareError("Niciun curier disponibil pentru această adresă.");
+                          setPretCurier(Number(data.pret));
                         }
                       } catch {
                         setEstimareError("Eroare de conexiune la calculul livrării.");
@@ -405,7 +394,7 @@ export function CheckoutForm() {
                     }}
                     className="btn-pill px-6 py-3 text-sm border border-primary text-primary-deep hover:bg-water-50 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    {estimareLoading ? "Se calculează…" : curierOptiuni.length ? "Recalculează livrarea" : "Calculează livrarea"}
+                    {estimareLoading ? "Se calculează…" : pretCurier != null ? "Recalculează livrarea" : "Calculează livrarea"}
                   </button>
                   {!codPostal.trim() && (
                     <p className="mt-2 font-cta text-xs text-slate">Completează codul poștal pentru a vedea prețurile curierilor.</p>
@@ -417,26 +406,15 @@ export function CheckoutForm() {
                     </div>
                   )}
 
-                  {curierOptiuni.length > 0 && (
-                    <div className="mt-4 space-y-2">
-                      {curierOptiuni.map((o) => (
-                        <button
-                          key={o.serviceId}
-                          type="button"
-                          onClick={() => setCurierSelectat(o.serviceId)}
-                          className={`flex w-full items-center justify-between gap-2 rounded-xl border p-3 sm:p-4 text-left transition-colors ${
-                            curierSelectat === o.serviceId ? "border-primary bg-water-50 ring-2 ring-primary/20" : "border-grout hover:border-primary/50"
-                          }`}
-                        >
-                          <span className="min-w-0 flex-1">
-                            <span className="block font-cta text-xs sm:text-sm font-bold text-ink truncate">{o.courierName} — {o.serviceName}</span>
-                            <span className="block font-cta text-[10px] sm:text-xs text-slate">Livrare la adresa indicată</span>
-                          </span>
-                          <span className="font-cta text-xs sm:text-sm font-bold text-ink whitespace-nowrap shrink-0">
-                            {fmt(o.price)}
-                          </span>
-                        </button>
-                      ))}
+                  {pretCurier != null && (
+                    <div className="mt-4 flex items-center justify-between gap-2 rounded-xl border border-primary bg-water-50 p-3 sm:p-4">
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-cta text-xs sm:text-sm font-bold text-ink">Curier rapid</span>
+                        <span className="block font-cta text-[10px] sm:text-xs text-slate">Livrare la adresa indicată</span>
+                      </span>
+                      <span className="font-cta text-xs sm:text-sm font-bold text-ink whitespace-nowrap shrink-0">
+                        {fmt(pretCurier)}
+                      </span>
                     </div>
                   )}
                 </div>
@@ -582,7 +560,7 @@ export function CheckoutForm() {
                   <dd>
                     {livrareTip === "ridicare"
                       ? "Gratuit"
-                      : livrareTip === "curier" && curierSelectat == null
+                      : livrareTip === "curier" && pretCurier == null
                         ? "Se calculează"
                         : fmt(costLivrare)}
                   </dd>

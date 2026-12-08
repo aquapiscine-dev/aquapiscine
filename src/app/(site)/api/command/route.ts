@@ -29,12 +29,13 @@ function splitStreet(adresa: string): { street: string; number: string } {
   return { street: cleaned, number: "1" };
 }
 
-// Re-estimeaza la ColetOnline si intoarce pretul pentru serviceId-ul ales
+// Re-estimeaza la ColetOnline si intoarce CEL MAI MARE tarif disponibil.
+// Clientul nu alege curierul — AWB-ul se creeaza manual, cu ce curier vrem noi.
 async function pretCurier(
   livrare: Record<string, unknown>,
   greutate: number,
   items: Array<{ name: string; qty: number }>,
-): Promise<{ ok: boolean; pret?: number; curier?: string; error?: string }> {
+): Promise<{ ok: boolean; pret?: number; error?: string }> {
   const judet = JUDETE.find((j) => j.name === livrare.judet);
   if (!judet) return { ok: false, error: "Județ invalid" };
 
@@ -67,11 +68,8 @@ async function pretCurier(
     content: coletContent(items),
   });
   if (!result.ok) return { ok: false, error: result.error };
-
-  const serviceId = Number(livrare.serviceId);
-  const opt = result.options.find((o) => o.serviceId === serviceId);
-  if (!opt) return { ok: false, error: "Serviciul de curierat ales nu mai este disponibil. Reîncearcă." };
-  return { ok: true, pret: opt.price, curier: `${opt.courierName} — ${opt.serviceName}` };
+  if (result.options.length === 0) return { ok: false, error: "Niciun curier disponibil pentru această adresă." };
+  return { ok: true, pret: Math.max(...result.options.map((o) => o.price)) };
 }
 
 async function numarComanda(payload: Awaited<ReturnType<typeof getPayload>>): Promise<string> {
@@ -108,8 +106,8 @@ export async function POST(req: Request) {
     if ((livrare.tip === "curier" || livrare.tip === "paletizat") && (!livrare.adresa || !livrare.oras)) {
       return NextResponse.json({ ok: false, error: "Adresa de livrare este incompletă" }, { status: 400 });
     }
-    if (livrare.tip === "curier" && !livrare.serviceId) {
-      return NextResponse.json({ ok: false, error: "Alege un curier pentru livrare" }, { status: 400 });
+    if (livrare.tip === "curier" && !livrare.codPostal) {
+      return NextResponse.json({ ok: false, error: "Completează codul poștal pentru calculul livrării" }, { status: 400 });
     }
 
     // Normalizeaza produsele (qty int, pret numeric)
@@ -168,9 +166,8 @@ export async function POST(req: Request) {
       return NextResponse.json({ ok: false, error: "Transportul paletizat este disponibil doar pentru comenzi peste 25 kg." }, { status: 400 });
     }
 
-    // Cost livrare — server-side, nu din client
+    // Cost livrare — server-side, nu din client (cel mai mare tarif estimat)
     let costLivrareFinal = 0;
-    let curierNume: string | undefined;
 
     if (livrare.tip === "paletizat") {
       costLivrareFinal = PRET_PALETIZAT_RON;
@@ -180,7 +177,6 @@ export async function POST(req: Request) {
         return NextResponse.json({ ok: false, error: pret.error ?? "Nu s-a putut calcula livrarea. Verifică adresa." }, { status: 400 });
       }
       costLivrareFinal = Math.round(pret.pret! * 100) / 100;
-      curierNume = pret.curier;
     }
 
     const total = Math.round((subtotalFinal + costLivrareFinal) * 100) / 100;
@@ -253,8 +249,7 @@ export async function POST(req: Request) {
           oras: livrare.oras,
           judet: livrare.judet,
           codPostal: livrare.codPostal,
-          serviceId: livrare.serviceId ? Number(livrare.serviceId) : undefined,
-          curier: curierNume,
+          curier: livrare.tip === "curier" ? "Curier (AWB manual)" : undefined,
           greutate,
         },
         facturare: facturare?.peFirma
