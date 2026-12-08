@@ -7,8 +7,13 @@ declare global {
 
 export function getSql(): postgres.Sql {
   if (!global.__sql) {
-    const url = process.env.DATABASE_URL;
+    let url = process.env.DATABASE_URL;
     if (!url) throw new Error("DATABASE_URL nu este setat");
+    // Supavisor transaction mode (6543) desyncronizeaza protocolul cu postgres.js
+    // (backend blocat in ClientRead -> QUERY_TIMEOUT). Session mode (5432) e stabil.
+    if (url.includes("pooler.supabase.com:6543")) {
+      url = url.replace(":6543", ":5432");
+    }
     global.__sql = postgres(url, {
       ssl: "require",
       max: process.env.NODE_ENV === "production" ? 2 : 5,
