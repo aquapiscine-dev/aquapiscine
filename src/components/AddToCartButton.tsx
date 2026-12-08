@@ -56,12 +56,12 @@ export function cartTotal(): number {
   return getCart().reduce((s, i) => s + i.price * (i.qty ?? 1), 0);
 }
 
-export function AddToCartButton({ product, disabled }: { product: CartProduct; disabled?: boolean }) {
+export function AddToCartButton({ product, disabled, className = "" }: { product: CartProduct; disabled?: boolean; className?: string }) {
   const [added, setAdded] = useState(false);
 
   if (disabled) {
     return (
-      <span className="btn-pill px-7 py-3.5 text-sm bg-grout text-slate cursor-not-allowed">
+      <span className={`btn-pill px-7 py-3.5 text-sm bg-grout text-slate cursor-not-allowed ${className}`}>
         Indisponibil
       </span>
     );
@@ -70,7 +70,7 @@ export function AddToCartButton({ product, disabled }: { product: CartProduct; d
   return (
     <button
       type="button"
-      className="btn-pill btn-primary px-8 py-3.5 text-sm"
+      className={`btn-pill btn-primary px-8 py-3.5 text-sm ${className}`}
       onClick={() => {
         const item = inCartUnit(product);
         const cart = getCart();
@@ -84,6 +84,9 @@ export function AddToCartButton({ product, disabled }: { product: CartProduct; d
         setTimeout(() => setAdded(false), 1600);
       }}
     >
+      <svg className="w-[18px] h-[18px] -ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
+      </svg>
       {added ? "Adăugat ✓" : "Adaugă în coș"}
     </button>
   );
