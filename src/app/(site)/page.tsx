@@ -191,6 +191,25 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* CTA CONFIGURATOR PISCINA — card conturat */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 pb-10">
+          <div className="rounded-2xl bg-navy px-6 py-5">
+            <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-4">
+              <p className="font-display text-lg sm:text-xl font-bold text-white text-center sm:text-left">
+                Visezi la o piscină? <span className="text-white/70 font-medium">Configureaz-o în 2 minute.</span>
+              </p>
+              <Link
+                href="/configurator-piscina"
+                className="btn-pill btn-primary px-7 py-3 text-sm shrink-0"
+              >
+                Pornește configuratorul →
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* POMPE DE FILTRARE — 12 produse, 6 pe rând */}
       {pompe.length > 0 && (
         <section className="bg-white">
@@ -217,6 +236,25 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+
+      {/* CTA CALCULATOR POMPA DE CALDURA — card conturat */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 pb-10">
+          <div className="rounded-2xl bg-navy px-6 py-5">
+            <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-4">
+              <p className="font-display text-lg sm:text-xl font-bold text-white text-center sm:text-left">
+                Încălzești piscina? <span className="text-white/70 font-medium">Află ce pompă de căldură ți se potrivește.</span>
+              </p>
+              <Link
+                href="/calculator-pompa-de-caldura"
+                className="btn-pill btn-primary px-7 py-3 text-sm shrink-0"
+              >
+                Calculator pompă de căldură →
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* ASPIRATOARE AUTOMATE — 12 produse, 6 pe rând */}
       {aspiratoare.length > 0 && (
@@ -265,6 +303,25 @@ export default async function HomePage() {
               </p>
               <Link href="/servicii" className="btn-pill btn-primary mt-5 inline-flex w-fit px-6 py-3 text-sm">
                 Vezi serviciile →
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA CALCULATOR LINER — card conturat */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 pb-10">
+          <div className="rounded-2xl bg-navy px-6 py-5">
+            <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-4">
+              <p className="font-display text-lg sm:text-xl font-bold text-white text-center sm:text-left">
+                Schimbi linerul? <span className="text-white/70 font-medium">Calculează exact câte m² îți trebuie.</span>
+              </p>
+              <Link
+                href="/calculator-liner"
+                className="btn-pill btn-primary px-7 py-3 text-sm shrink-0"
+              >
+                Calculator liner →
               </Link>
             </div>
           </div>
