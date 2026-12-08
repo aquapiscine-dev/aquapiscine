@@ -193,6 +193,64 @@ export async function ProductDetail({ product }: { product: Product }) {
             <p className="mt-4 font-cta text-[11px] text-slate/60">
               Sursa: feed partener · actualizat {product.source_updated?.slice(0, 10) ?? "—"}
             </p>
+
+            {/* Ridicare / Plată / Transport + Sună-ne */}
+            <div className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-grout bg-grout">
+              <div className="bg-white p-4">
+                <div className="flex items-center gap-2.5">
+                  <svg className="h-5 w-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M3 9l1.5-5h15L21 9M3 9v11a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V9M3 9h18M9 21v-7h6v7" />
+                  </svg>
+                  <span className="font-cta text-sm font-bold text-ink">Ridicare personală</span>
+                </div>
+                <p className="mt-1.5 text-sm text-slate">
+                  Poți ridica comanda din magazin.{" "}
+                  <a
+                    href="https://www.google.com/maps/place/TOTALWATER/@44.4091631,26.1530087,14z/data=!4m6!3m5!1s0x40b1ff99935a9eab:0xcad74e51e6444456!8m2!3d44.4095852!4d26.1510387!16s%2Fg%2F11h2qtn4ld?entry=ttu&g_ep=EgoyMDI2MTAxOS4wIKXMDSoASAFQAw%3D%3D"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-primary-deep hover:underline"
+                  >
+                    Vezi pe hartă
+                  </a>
+                </p>
+              </div>
+              <div className="bg-white p-4">
+                <div className="flex items-center gap-2.5">
+                  <svg className="h-5 w-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <rect x="2" y="5" width="20" height="14" rx="2" />
+                    <path d="M2 10h20" />
+                  </svg>
+                  <span className="font-cta text-sm font-bold text-ink">Plata cu cardul</span>
+                </div>
+                <p className="mt-1.5 text-sm text-slate">Poți plăti online, cu cardul.</p>
+              </div>
+              <div className="bg-white p-4">
+                <div className="flex items-center gap-2.5">
+                  <svg className="h-5 w-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M1 8h13v9H1zM14 11h4l3 3v3h-7z" />
+                    <circle cx="6" cy="19" r="2" />
+                    <circle cx="17" cy="19" r="2" />
+                  </svg>
+                  <span className="font-cta text-sm font-bold text-ink">Transport produse</span>
+                </div>
+                <p className="mt-1.5 text-sm text-slate">În 24 h primești comanda la tine acasă.</p>
+              </div>
+            </div>
+            <a
+              href="tel:+40772273503"
+              className="mt-3 flex items-center gap-4 rounded-2xl bg-water-50 px-5 py-4 transition-colors hover:bg-water-100"
+            >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-white">
+                <svg className="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+              </span>
+              <span>
+                <span className="block text-sm text-slate">Nu ești sigur că e potrivit pentru tine?</span>
+                <span className="block font-cta text-base font-bold text-ink">Sună-ne</span>
+              </span>
+            </a>
           </div>
         </div>
 
