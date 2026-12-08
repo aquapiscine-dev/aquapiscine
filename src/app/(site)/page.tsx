@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { queryProducts, getCategoryTree, getCategorySubtreeIds } from "@/lib/products";
+import { queryProducts, getCategoryTree, getSubtreeIdsForSlugs } from "@/lib/products";
 import { ProductTile } from "@/components/ProductTile";
 import { HeroCategoryNav } from "@/components/HeroCategoryNav";
 import { HeroSlider } from "@/components/HeroSlider";
@@ -18,19 +18,19 @@ export default async function HomePage() {
   if (process.env.NEXT_PHASE !== "phase-production-build") {
   try {
     categories = await getCategoryTree();
-    const [aspirRes, pompeRes, prelateRes, kituriRes] = await Promise.all([
-      getCategorySubtreeIds("aspiratoare-automate"),
-      getCategorySubtreeIds("pompe-piscina"),
-      getCategorySubtreeIds("prelate-si-derulatoare"),
-      getCategorySubtreeIds("kituri-filtrare"),
+    const subtree = await getSubtreeIdsForSlugs([
+      "aspiratoare-automate",
+      "pompe-piscina",
+      "prelate-si-derulatoare",
+      "kituri-filtrare",
     ]);
     [{ products: pompe }, { products: aspiratoare }, { products: prelate }, { products: kituri }, { products: solutii }] =
       await Promise.all([
-        queryProducts({ categoryIds: pompeRes?.ids ?? [], perPage: 12, sort: "noutati" }),
-        queryProducts({ categoryIds: aspirRes?.ids ?? [], perPage: 12, sort: "noutati" }),
-        queryProducts({ categoryIds: prelateRes?.ids ?? [], perPage: 12, sort: "noutati" }),
-        queryProducts({ categoryIds: kituriRes?.ids ?? [], perPage: 12, sort: "noutati" }),
-        queryProducts({ categoryIds: [154], perPage: 12, sort: "noutati" }),
+        queryProducts({ categoryIds: subtree["pompe-piscina"], perPage: 12, sort: "noutati", skipCount: true }),
+        queryProducts({ categoryIds: subtree["aspiratoare-automate"], perPage: 12, sort: "noutati", skipCount: true }),
+        queryProducts({ categoryIds: subtree["prelate-si-derulatoare"], perPage: 12, sort: "noutati", skipCount: true }),
+        queryProducts({ categoryIds: subtree["kituri-filtrare"], perPage: 12, sort: "noutati", skipCount: true }),
+        queryProducts({ categoryIds: [154], perPage: 12, sort: "noutati", skipCount: true }),
       ]);
   } catch (e) {
     console.error("[homepage] DB indisponibil la build/runtime:", e);

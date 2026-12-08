@@ -59,26 +59,35 @@ export type ProductFilters = {
   sort?: "relevant" | "price-asc" | "price-desc" | "name" | "noutati";
   page?: number;
   perPage?: number;
+  skipCount?: boolean;
 };
 
 import { unstable_cache } from "next/cache";
 
 async function queryProductsUncached(f: ProductFilters = {}) {
-  const sql = getSql();
   const { whereSql, params, order, page, perPage } = buildWhere(f);
-  const countRows = (await sql.unsafe(
-    `SELECT COUNT(*)::int AS c FROM products p
-     LEFT JOIN brands b ON b.id = p.brand_id
-     LEFT JOIN categories c ON c.id = p.category_id
-     WHERE ${whereSql}`,
-    params as never[]
-  )) as { c: number }[];
+  // categoryIds [] = filtru gol = zero rezultate (nu "toate produsele")
+  if (f.categoryIds !== undefined && f.categoryIds.length === 0) {
+    return { products: [], total: 0, page, perPage, totalPages: 1 };
+  }
+  const sql = getSql();
+
+  let total = 0;
+  if (!f.skipCount) {
+    const countRows = (await sql.unsafe(
+      `SELECT COUNT(*)::int AS c FROM products p
+       LEFT JOIN brands b ON b.id = p.brand_id
+       LEFT JOIN categories c ON c.id = p.category_id
+       WHERE ${whereSql}`,
+      params as never[]
+    )) as { c: number }[];
+    total = countRows[0]?.c ?? 0;
+  }
 
   const products = (await sql.unsafe(
     `${PRODUCT_SELECT} WHERE ${whereSql} ORDER BY ${order} LIMIT $${params.length + 1} OFFSET $${params.length + 2}`,
     [...params, perPage, (page - 1) * perPage] as never[]
   )) as unknown as Product[];
-  const total = countRows[0]?.c ?? 0;
 
   return { products, total, page, perPage, totalPages: Math.max(1, Math.ceil(total / perPage)) };
 }
@@ -343,6 +352,42 @@ async function getCategorySubtreeIdsUncached(slug: string): Promise<{ cat: Await
 export const getCategorySubtreeIds = unstable_cache(
   async (slug: string) => getCategorySubtreeIdsUncached(slug),
   ["category-subtree-ids"],
+  { revalidate: 3600 }
+);
+
+// Toate subtree-urile pentru mai multe sluguri dintr-un singur query (homepage)
+async function getSubtreeIdsForSlugsUncached(slugs: string[]): Promise<Record<string, number[]>> {
+  const sql = getSql();
+  const all = (await sql`SELECT id, slug, parent_id FROM categories`) as { id: number; slug: string; parent_id: number | null }[];
+  const childrenOf = new Map<number | null, number[]>();
+  const bySlug = new Map<string, number>();
+  for (const r of all) {
+    bySlug.set(r.slug, r.id);
+    const arr = childrenOf.get(r.parent_id) ?? [];
+    arr.push(r.id);
+    childrenOf.set(r.parent_id, arr);
+  }
+  const out: Record<string, number[]> = {};
+  for (const slug of slugs) {
+    const catId = bySlug.get(slug);
+    if (catId === undefined) { out[slug] = []; continue; }
+    const ids = [catId];
+    const queue = [catId];
+    while (queue.length) {
+      const id = queue.pop()!;
+      for (const kid of childrenOf.get(id) ?? []) {
+        ids.push(kid);
+        queue.push(kid);
+      }
+    }
+    out[slug] = ids;
+  }
+  return out;
+}
+
+export const getSubtreeIdsForSlugs = unstable_cache(
+  async (slugs: string[]) => getSubtreeIdsForSlugsUncached(slugs),
+  ["category-subtree-ids-batch"],
   { revalidate: 3600 }
 );
 
