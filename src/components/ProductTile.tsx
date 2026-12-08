@@ -12,6 +12,10 @@ export function ProductTile({ product, index }: { product: Product; index?: numb
   const img = product.image_url;
   const inStock = product.in_stock === 1;
   const plateNo = String(product.id).padStart(4, "0");
+  const onSale = product.sale_price != null && product.sale_price < product.price;
+  const pretCurent = onSale ? (product.sale_price as number) : product.price;
+  const pretComparat = onSale ? product.price : pretVechi(product.price);
+  const discount = Math.round(((pretComparat - pretCurent) / pretComparat) * 100);
 
   return (
     <Link
@@ -33,6 +37,11 @@ export function ProductTile({ product, index }: { product: Product; index?: numb
         {!inStock && (
           <span className="absolute top-2 left-2 bg-ink/80 text-white text-[10px] font-cta font-medium uppercase tracking-wider px-2 py-1">
             Stoc epuizat
+          </span>
+        )}
+        {discount > 0 && inStock && (
+          <span className="absolute top-2 right-2 rounded-full bg-sale px-2 py-1 text-[10px] font-cta font-bold text-white shadow-sm">
+            -{discount}%
           </span>
         )}
       </div>

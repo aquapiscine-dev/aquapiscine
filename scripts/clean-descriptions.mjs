@@ -53,6 +53,9 @@ function htmlToLines(html) {
 const stripInlineJunk = (l) => l
   .replace(/\*?\s*pozele sunt cu scop informativ\.?\s*/gi, "")
   .replace(/\bdesc[aă]rca[țţt]?i?\s+[^⟦|.]{0,45}?(?=(?:\s*desc[aă]rca|\s*$|[.;]))/gi, "") // "Descarcați Dimensiuni" / "Descarca Fisa tehnica"
+  .replace(/@[\w-]+[^{}]*\{(?:[^{}]|\{[^{}]*\})*\}/g, "")   // @media/@keyframes supravietuitori (entitati decodate)
+  .replace(/[.#][\w-]+[^{};]*\{[^{}]*\}/g, "")                 // .clasa::before { ... } / #id { ... }
+  .replace(/\/\*[\s\S]*?\*\//g, "")                          // comentarii CSS
   .replace(/total\s?water(?:\s?concept)?(\s?s\.?r\.?l\.?)?/gi, "Aquapiscine")
   .replace(/[–—\s-]*see more at:?.*$/i, "")
   .replace(/https?:\/\/(?:89\.44\.124\.119|(?:www\.)?totalwater\.ro|(?:www\.)?piscine\.ro)\S*/gi, "")
@@ -62,7 +65,11 @@ const stripInlineJunk = (l) => l
   .replace(/[\s.,;:]+$/, "")
   .trim();
 
-const isJunk = (l) => !l || l.length < 2 || /^[*•·\-–—_.\s|:]+$/.test(l);
+const CSS_DECL = /^(text-align|color|font-size|font-weight|font-family|font-style|line-height|margin|padding|border[\w-]*|background[\w-]*|width|height|display|position|left|right|top|bottom|mso-[\w-]+|vertical-align|white-space|text-decoration|list-style[\w-]*|content|z-index|float|clear|overflow[\w-]*|box-sizing|gap|flex[\w-]*|grid[\w-]*|align-items|align-content|justify-content|transform|transition|opacity|cursor|outline[\w-]*|max-width|min-width|max-height|min-height|border-radius|box-shadow|letter-spacing|text-transform|visibility|word-wrap|unicode-bidi)\s*:/i;
+const isJunk = (l) => {
+  const t = l.replace(/^[{}()\s*•·\-–—_.|:;\[\]]+/, "");
+  return !t || t.length < 2 || CSS_DECL.test(t) || /^#[\w-]+\s*$/.test(t);
+};
 
 // cuvinte care introduc o sectiune/heading
 const HEAD_WORD = /^(caracteristici(?:\s+[\wăâîșț-]+){0,4}|avantajele?(?:\s+[\wăâîșț-]+){0,4}|beneficii|date tehnice|specifica[țţ]ii(?:\s+tehnice)?|detalii tehnice|dimensiuni(?:\s+\w+){0,2}|con[țţ]inut\w*(?:\s+[\wăâîșț-]+){0,3}|con[țţ]ine|contine|montaj|instalare|între[țţ]inere|intretinere|garantie|garan[țţ]ie|observa[țţ]ii|aten[țţ]ie|atentie|descriere|recomand[aă]ri|mod de (?:utilizare|folosire|montaj|func[țţ]ionare)|parametri|performan[țţ]e|documente|accesorii incluse|dot[aă]ri|compozi[țţ]ie|tehnologie|func[țţ]ii|kit(?:\s+[\wăâîșț-]+){0,3}|se livreaz[aă](?:\s+\w+){0,3}|livrare|ambalare|utilizare|alimentare)/i;

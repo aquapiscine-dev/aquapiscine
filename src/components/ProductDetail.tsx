@@ -126,20 +126,30 @@ export async function ProductDetail({ product }: { product: Product }) {
                 </div>
               </div>
             ) : (
-              <div className="mt-5 flex items-baseline gap-3">
+              <div className="mt-5 flex flex-wrap items-baseline gap-3">
                 <span className="font-cta text-4xl font-bold text-ink">
                   {fmt(price)} <span className="text-lg font-medium text-slate">RON</span>
                 </span>
-                {product.sale_price != null && product.sale_price < product.price ? (
-                  <span className="font-cta text-lg text-slate line-through">{fmt(product.price)} RON</span>
-                ) : (
-                  <span className="font-cta text-lg text-slate line-through">{fmt(pretVechi(product.price))} RON</span>
-                )}
+                {(() => {
+                  const vechi = product.sale_price != null && product.sale_price < product.price ? product.price : pretVechi(product.price);
+                  const procent = Math.round(((vechi - price) / vechi) * 100);
+                  return (
+                    <>
+                      <span className="font-cta text-lg text-slate line-through">{fmt(vechi)} RON</span>
+                      {procent > 0 && (
+                        <span className="rounded-full bg-sale px-2.5 py-1 text-xs font-bold text-white shadow-sm">
+                          -{procent}%
+                        </span>
+                      )}
+                    </>
+                  );
+                })()}
               </div>
             )}
 
             <div className="mt-3 flex items-center gap-4 font-cta text-sm">
-              <span className={inStock ? "text-success font-medium" : "text-slate"}>
+              <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${inStock ? "bg-success/10 text-success" : "bg-grout text-slate"}`}>
+                <span className={`h-1.5 w-1.5 rounded-full ${inStock ? "bg-success" : "bg-slate/50"}`} />
                 {inStock ? "În stoc" : "La comandă"}
               </span>
               {product.availability && (

@@ -71,10 +71,15 @@ body {
 }
 
 .tile-hover {
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s;
+  position: relative;
 }
 .tile-hover:hover {
   transform: translateY(-3px);
+  z-index: 1;
+  box-shadow:
+    0 2px 4px rgba(13, 43, 110, 0.07),
+    0 16px 36px -12px rgba(20, 149, 233, 0.28);
 }
 
 /* Card standalone — colturi rotunjite + umbra albastra stratificata ("sub apa") */
@@ -100,49 +105,51 @@ body {
 /* Taburi tip segmented control — arata ca butoane, nu ca text */
 .seg-tabs {
   display: inline-flex;
-  gap: 4px;
-  padding: 4px;
+  gap: 6px;
+  padding: 6px;
   background: var(--color-water-50);
-  border: 1px solid var(--color-grout);
-  border-radius: 14px;
+  border: 1px solid var(--color-water-200);
+  border-radius: 16px;
   max-width: 100%;
   overflow-x: auto;
   scrollbar-width: none;
+  box-shadow: 0 1px 2px rgba(13, 43, 110, 0.05), 0 6px 20px -8px rgba(13, 43, 110, 0.10);
 }
 .seg-tab {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 9px 18px;
-  border-radius: 10px;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 12px;
   font-family: var(--font-cta);
   font-weight: 600;
-  font-size: 0.85rem;
-  color: var(--color-slate);
+  font-size: 0.9rem;
+  color: var(--color-navy);
   white-space: nowrap;
   cursor: pointer;
-  transition: color 0.2s, background-color 0.2s, box-shadow 0.2s;
+  transition: color 0.2s, background-color 0.2s, box-shadow 0.25s;
 }
 .seg-tab:hover {
   color: var(--color-primary-deep);
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.75);
 }
 .seg-tab.active {
-  color: var(--color-ink);
-  background: #fff;
-  box-shadow: 0 1px 3px rgba(13, 43, 110, 0.12), 0 4px 10px -3px rgba(13, 43, 110, 0.10);
+  color: #fff;
+  background: linear-gradient(135deg, #2aa8f7 0%, var(--color-primary) 55%, var(--color-primary-deep) 100%);
+  box-shadow: 0 2px 4px rgba(2, 97, 180, 0.35), 0 8px 20px -6px rgba(20, 149, 233, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 .seg-tab .seg-badge {
-  background: var(--color-grout);
+  background: rgba(13, 43, 110, 0.08);
   border-radius: 999px;
-  padding: 1px 8px;
-  font-size: 0.7rem;
+  padding: 2px 9px;
+  font-size: 0.72rem;
   font-weight: 700;
-  color: var(--color-slate);
+  color: var(--color-navy);
   transition: background-color 0.2s, color 0.2s;
 }
 .seg-tab.active .seg-badge {
-  background: var(--color-primary);
+  background: rgba(255, 255, 255, 0.22);
   color: #fff;
 }
 
