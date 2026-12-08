@@ -11,10 +11,12 @@ export function getSql(): postgres.Sql {
     if (!url) throw new Error("DATABASE_URL nu este setat");
     global.__sql = postgres(url, {
       ssl: "require",
-      max: 2,
+      max: process.env.NODE_ENV === "production" ? 2 : 5,
       prepare: false,
-      idle_timeout: 20,
-      connect_timeout: 15,
+      idle_timeout: 5,
+      connect_timeout: 10,
+      query_timeout: 30,
+      queue_timeout: 15,
     });
   }
   return global.__sql;

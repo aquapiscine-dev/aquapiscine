@@ -66,7 +66,6 @@ import { unstable_cache } from "next/cache";
 async function queryProductsUncached(f: ProductFilters = {}) {
   const sql = getSql();
   const { whereSql, params, order, page, perPage } = buildWhere(f);
-
   const countRows = (await sql.unsafe(
     `SELECT COUNT(*)::int AS c FROM products p
      LEFT JOIN brands b ON b.id = p.brand_id
@@ -74,12 +73,12 @@ async function queryProductsUncached(f: ProductFilters = {}) {
      WHERE ${whereSql}`,
     params as never[]
   )) as { c: number }[];
-  const total = countRows[0].c;
 
   const products = (await sql.unsafe(
     `${PRODUCT_SELECT} WHERE ${whereSql} ORDER BY ${order} LIMIT $${params.length + 1} OFFSET $${params.length + 2}`,
     [...params, perPage, (page - 1) * perPage] as never[]
   )) as unknown as Product[];
+  const total = countRows[0]?.c ?? 0;
 
   return { products, total, page, perPage, totalPages: Math.max(1, Math.ceil(total / perPage)) };
 }
