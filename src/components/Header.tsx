@@ -14,8 +14,8 @@ const NAV = [
 ];
 
 const PHONES = [
-  { label: "VÂNZĂRI", number: "0772 273 503" },
-  { label: "TEHNIC - VÂNZĂRI", number: "0773 321 535" },
+  { label: "VÂNZĂRI", number: "0772 286 246" },
+  { label: "TEHNIC", number: "0762 912 415" },
 ];
 
 export async function Header() {

@@ -238,7 +238,7 @@ export async function ProductDetail({ product }: { product: Product }) {
               </div>
             </div>
             <a
-              href="tel:+40772273503"
+              href="tel:+40772286246"
               className="mt-3 flex items-center gap-4 rounded-2xl bg-water-50 px-5 py-4 transition-colors hover:bg-water-100"
             >
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-white">
