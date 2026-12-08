@@ -6,7 +6,7 @@ import { HeroCategoryNav } from "@/components/HeroCategoryNav";
 import { HeroSlider } from "@/components/HeroSlider";
 import { DealsSection } from "@/components/DealsSection";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   let categories: Awaited<ReturnType<typeof getCategoryTree>> = [];
