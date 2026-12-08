@@ -8,6 +8,7 @@ import { SearchBar } from "@/components/SearchBar";
 const NAV = [
   { href: "/produse", label: "Produse", hasDropdown: true },
   { href: "/servicii", label: "Construcție" },
+  { href: "/portofoliu", label: "Portofoliu" },
   { href: "/calculatoare", label: "Calculatoare" },
   { href: "/blog", label: "Blog" },
   { href: "/despre-noi", label: "Despre noi" },
