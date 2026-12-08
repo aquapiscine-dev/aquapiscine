@@ -6,12 +6,14 @@ import { CartBadge } from "@/components/CartBadge";
 import { SearchBar } from "@/components/SearchBar";
 
 const NAV = [
+  { href: "/", label: "Acasă" },
   { href: "/produse", label: "Produse", hasDropdown: true },
   { href: "/servicii", label: "Construcție" },
   { href: "/portofoliu", label: "Portofoliu" },
   { href: "/calculatoare", label: "Calculatoare" },
   { href: "/blog", label: "Blog" },
   { href: "/despre-noi", label: "Despre noi" },
+  { href: "/contact", label: "Contact" },
 ];
 
 const PHONES = [
@@ -87,7 +89,7 @@ export async function Header() {
 
             {/* Nav central — centrat frumos intre Produse si telefoane */}
             <div className="flex-1 flex items-center lg:justify-center gap-1 overflow-x-auto min-w-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              {NAV.slice(1).map((item) => (
+              {NAV.filter((i) => !i.hasDropdown).map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
