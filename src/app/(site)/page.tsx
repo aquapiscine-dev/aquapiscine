@@ -63,6 +63,8 @@ export default async function HomePage() {
                   href: "/produse",
                   cta: "Vezi catalogul",
                   ms: 10000,
+                  title: "Piscina ta. Povestea verii.",
+                  subtitle: "Echipamente profesionale pentru fiecare piscină",
                 },
                 {
                   img: "/uploads/bannere/pool2.webp",
@@ -71,6 +73,8 @@ export default async function HomePage() {
                   href: "/categorie-produs/filtrare-piscina/",
                   cta: "Filtrare și pompe",
                   ms: 15000,
+                  title: "Apă impecabilă. Fără efort.",
+                  subtitle: "Sisteme de filtrare și pompe de ultimă generație",
                 },
                 {
                   img: "/uploads/bannere/pool3.webp",
@@ -79,6 +83,8 @@ export default async function HomePage() {
                   href: "/categorie-produs/curatare-piscina/",
                   cta: "Curățenie piscină",
                   ms: 14000,
+                  title: "Cristalin. Tot sezonul.",
+                  subtitle: "Roboți, chimie și accesorii — totul într-un singur loc",
                 },
               ]}
             />

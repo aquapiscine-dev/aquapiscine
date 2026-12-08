@@ -11,6 +11,8 @@ export type HeroSlide = {
   href: string;
   cta?: string;
   ms?: number;
+  title?: string;
+  subtitle?: string;
 };
 
 const AUTOPLAY_MS = 6000;
@@ -104,14 +106,32 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
       {/* link overlay per slide */}
       <Link href={slides[index].href} aria-label={slides[index].cta ?? "Vezi oferta"} className="absolute inset-0 z-20" />
 
-      {/* text + CTA */}
+      {/* text cinematic — centrat, re-animat la fiecare slide */}
+      {(slides[index].title || slides[index].subtitle) && (
+        <div
+          key={index}
+          className="cine-wrap absolute inset-0 z-30 flex flex-col items-center justify-center px-6 text-center pointer-events-none"
+          style={{ ["--cine-life" as string]: `${(slides[index].ms ?? AUTOPLAY_MS) - 700}ms` }}
+        >
+          {slides[index].title && (
+            <h2 className="cine-title font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight max-w-3xl">
+              {slides[index].title}
+            </h2>
+          )}
+          <span className="cine-line mt-5 block h-px w-24 sm:w-32 bg-white/80" />
+          {slides[index].subtitle && (
+            <p className="cine-sub mt-5 text-sm sm:text-base font-medium tracking-wide text-white/90 max-w-xl">
+              {slides[index].subtitle}
+            </p>
+          )}
+        </div>
+      )}
+
+      {/* CTA */}
       <div className="absolute inset-x-0 bottom-0 z-30 p-6 sm:p-8 pointer-events-none">
-        <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white leading-tight drop-shadow">
-          Echipamente pentru<br />piscina ta
-        </h2>
         <Link
           href={slides[index].href}
-          className="pointer-events-auto mt-4 inline-flex btn-pill bg-white text-navy px-6 py-3 text-sm font-semibold hover:bg-water-100 transition-colors"
+          className="pointer-events-auto inline-flex btn-pill bg-white text-navy px-6 py-3 text-sm font-semibold hover:bg-water-100 transition-colors"
         >
           {slides[index].cta ?? "Vezi oferta"} →
         </Link>

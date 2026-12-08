@@ -282,3 +282,29 @@ body {
 .legal-content input[type="checkbox"] { margin-right: 0.5em; }
 .legal-content img { max-width: 100%; height: auto; }
 .legal-content hr { border: none; border-top: 1px solid var(--color-grout); margin: 1.5em 0; }
+
+/* ===== Hero cinematic text ===== */
+@keyframes cine-in {
+  0% { opacity: 0; filter: blur(16px); letter-spacing: 0.4em; transform: translateY(26px) scale(0.97); }
+  60% { opacity: 1; }
+  100% { opacity: 1; filter: blur(0); letter-spacing: 0.02em; transform: translateY(0) scale(1); }
+}
+@keyframes cine-sub {
+  from { opacity: 0; transform: translateY(16px); filter: blur(6px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@keyframes cine-line {
+  from { transform: scaleX(0); opacity: 0; }
+  40% { opacity: 1; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+@keyframes cine-out {
+  to { opacity: 0; filter: blur(8px); transform: translateY(-14px); }
+}
+.cine-wrap { animation: cine-out 0.6s ease-in both; animation-delay: var(--cine-life, 9.4s); }
+.cine-title { animation: cine-in 1.6s cubic-bezier(0.19, 1, 0.22, 1) both; text-shadow: 0 2px 30px rgba(0, 20, 50, 0.55), 0 1px 4px rgba(0, 20, 50, 0.6); }
+.cine-line { transform-origin: center; animation: cine-line 1.4s 0.55s cubic-bezier(0.19, 1, 0.22, 1) both; }
+.cine-sub { animation: cine-sub 1.1s 0.85s cubic-bezier(0.19, 1, 0.22, 1) both; text-shadow: 0 1px 12px rgba(0, 20, 50, 0.6); }
+@media (prefers-reduced-motion: reduce) {
+  .cine-wrap, .cine-title, .cine-line, .cine-sub { animation: none !important; }
+}
