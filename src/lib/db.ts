@@ -16,7 +16,9 @@ export function getSql(): postgres.Sql {
     }
     global.__sql = postgres(url, {
       ssl: "require",
-      max: process.env.NODE_ENV === "production" ? 2 : 5,
+      // pool_size=15 in session mode -> fiecare instanta lambda poate tine
+      // doar 1 conexiune, altfel epuizam poolul Supavisor (500 pe toate paginile).
+      max: 1,
       prepare: false,
       idle_timeout: 5,
       connect_timeout: 10,
