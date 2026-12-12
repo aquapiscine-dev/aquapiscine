@@ -131,7 +131,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* SERVICII — 3 carduri cu foto (imagini preluate de pe totalwater.ro, temporar) */}
+      {/* SERVICII — 3 carduri cu foto */}
       <section className="bg-white">
         <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
           <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-end sm:justify-between mb-6">
