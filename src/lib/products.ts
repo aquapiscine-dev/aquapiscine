@@ -100,6 +100,10 @@ export const queryProducts = unstable_cache(
   { revalidate: 300 }
 );
 
+// Varianta necache-uita — pentru sectiuni random care trebuie sa se schimbe
+// la fiecare request (homepage e force-dynamic).
+export const queryProductsFresh = queryProductsUncached;
+
 function buildWhere(f: ProductFilters) {
   const where: string[] = ["p.is_active = 1"];
   const params: unknown[] = [];

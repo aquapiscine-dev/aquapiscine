@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { queryProducts, getCategoryTree, getSubtreeIdsForSlugs } from "@/lib/products";
+import { queryProductsFresh, getCategoryTree, getSubtreeIdsForSlugs } from "@/lib/products";
 import { ProductTile } from "@/components/ProductTile";
 import { HeroCategoryNav } from "@/components/HeroCategoryNav";
 import { HeroSlider } from "@/components/HeroSlider";
@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   let categories: Awaited<ReturnType<typeof getCategoryTree>> = [];
-  let pompe: Awaited<ReturnType<typeof queryProducts>>["products"] = [];
+  let pompe: Awaited<ReturnType<typeof queryProductsFresh>>["products"] = [];
   let aspiratoare: typeof pompe = [];
   let prelate: typeof pompe = [];
   let kituri: typeof pompe = [];
@@ -27,11 +27,11 @@ export default async function HomePage() {
     ]);
     [{ products: pompe }, { products: aspiratoare }, { products: prelate }, { products: kituri }, { products: solutii }] =
       await Promise.all([
-        queryProducts({ categoryIds: subtree["pompe-piscina"], perPage: 12, sort: "random", skipCount: true }),
-        queryProducts({ categoryIds: subtree["aspiratoare-automate"], perPage: 12, sort: "random", skipCount: true }),
-        queryProducts({ categoryIds: subtree["prelate-si-derulatoare"], perPage: 12, sort: "random", skipCount: true }),
-        queryProducts({ categoryIds: subtree["kituri-filtrare"], perPage: 12, sort: "random", skipCount: true }),
-        queryProducts({ categoryIds: [154], perPage: 12, sort: "random", skipCount: true }),
+        queryProductsFresh({ categoryIds: subtree["pompe-piscina"], perPage: 12, sort: "random", skipCount: true }),
+        queryProductsFresh({ categoryIds: subtree["aspiratoare-automate"], perPage: 12, sort: "random", skipCount: true }),
+        queryProductsFresh({ categoryIds: subtree["prelate-si-derulatoare"], perPage: 12, sort: "random", skipCount: true }),
+        queryProductsFresh({ categoryIds: subtree["kituri-filtrare"], perPage: 12, sort: "random", skipCount: true }),
+        queryProductsFresh({ categoryIds: [154], perPage: 12, sort: "random", skipCount: true }),
       ]);
   } catch (e) {
     console.error("[homepage] DB indisponibil la build/runtime:", e);
