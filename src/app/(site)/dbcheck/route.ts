@@ -12,6 +12,6 @@ export async function GET() {
     await sql.end();
     return Response.json({ ok: true, url: safe, result: r[0] });
   } catch (e) {
-    return Response.json({ ok: false, url: safe, err: String(e?.message || e) });
+    return Response.json({ ok: false, url: safe, err: String((e as Error)?.message ?? e) });
   }
 }
