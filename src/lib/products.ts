@@ -58,7 +58,7 @@ export type ProductFilters = {
   minPrice?: number;
   maxPrice?: number;
   inStock?: boolean;
-  sort?: "relevant" | "price-asc" | "price-desc" | "name" | "noutati";
+  sort?: "relevant" | "price-asc" | "price-desc" | "name" | "noutati" | "random";
   page?: number;
   perPage?: number;
   skipCount?: boolean;
@@ -136,6 +136,7 @@ function buildWhere(f: ProductFilters) {
     : f.sort === "price-desc" ? "p.price DESC"
     : f.sort === "name" ? "LOWER(p.name) ASC"
     : f.sort === "noutati" ? "p.id DESC"
+    : f.sort === "random" ? "(p.image_url IS NOT NULL) DESC, random()"
     : "p.id DESC";
 
   const page = Math.max(1, f.page ?? 1);

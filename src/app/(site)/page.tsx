@@ -27,11 +27,11 @@ export default async function HomePage() {
     ]);
     [{ products: pompe }, { products: aspiratoare }, { products: prelate }, { products: kituri }, { products: solutii }] =
       await Promise.all([
-        queryProducts({ categoryIds: subtree["pompe-piscina"], perPage: 12, sort: "noutati", skipCount: true }),
-        queryProducts({ categoryIds: subtree["aspiratoare-automate"], perPage: 12, sort: "noutati", skipCount: true }),
-        queryProducts({ categoryIds: subtree["prelate-si-derulatoare"], perPage: 12, sort: "noutati", skipCount: true }),
-        queryProducts({ categoryIds: subtree["kituri-filtrare"], perPage: 12, sort: "noutati", skipCount: true }),
-        queryProducts({ categoryIds: [154], perPage: 12, sort: "noutati", skipCount: true }),
+        queryProducts({ categoryIds: subtree["pompe-piscina"], perPage: 12, sort: "random", skipCount: true }),
+        queryProducts({ categoryIds: subtree["aspiratoare-automate"], perPage: 12, sort: "random", skipCount: true }),
+        queryProducts({ categoryIds: subtree["prelate-si-derulatoare"], perPage: 12, sort: "random", skipCount: true }),
+        queryProducts({ categoryIds: subtree["kituri-filtrare"], perPage: 12, sort: "random", skipCount: true }),
+        queryProducts({ categoryIds: [154], perPage: 12, sort: "random", skipCount: true }),
       ]);
   } catch (e) {
     console.error("[homepage] DB indisponibil la build/runtime:", e);
