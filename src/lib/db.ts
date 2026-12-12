@@ -7,13 +7,12 @@ declare global {
 
 export function getSql(): postgres.Sql {
   if (!global.__sql) {
-    let url = process.env.DATABASE_URL;
+    const url = process.env.DATABASE_URL;
     if (!url) throw new Error("DATABASE_URL nu este setat");
-    // Supavisor transaction mode (6543) desyncronizeaza protocolul cu postgres.js
-    // (backend blocat in ClientRead -> QUERY_TIMEOUT). Session mode (5432) e stabil.
-    if (url.includes("pooler.supabase.com:6543")) {
-      url = url.replace(":6543", ":5432");
-    }
+    // Transaction mode (6543): cu prepare:false postgres.js e compatibil si
+    // Supavisor elibereaza conexiunea server-side dupa fiecare tranzactie —
+    // instantele lambda inghetate nu mai pot tine sloturi blocate (precedent:
+    // session mode 5432 -> pool_size 15 epuizat -> 500 pe toate paginile).
     global.__sql = postgres(url, {
       ssl: "require",
       // pool_size=15 in session mode -> fiecare instanta lambda poate tine
