@@ -6,6 +6,7 @@ import { AddToCartButton } from "@/components/AddToCartButton";
 import { Waterline } from "@/components/Waterline";
 import { pretVechi } from "@/lib/pret";
 import { ProductTabs } from "@/components/ProductTabs";
+import { ProductGallery } from "@/components/ProductGallery";
 import { SHOWROOM } from "@/lib/site";
 
 export async function ProductDetail({ product }: { product: Product }) {
@@ -69,33 +70,7 @@ export async function ProductDetail({ product }: { product: Product }) {
 
         <div className="grid gap-10 lg:grid-cols-2">
           {/* Galerie */}
-          <div>
-            <div className="tile aspect-square relative bg-white overflow-hidden">
-              {allImages[0] ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={allImages[0]}
-                  alt={product.name}
-                  className="absolute inset-0 h-full w-full object-contain p-6"
-                />
-              ) : (
-                <div className="absolute inset-0 flex items-center justify-center text-sm text-slate/40">Fără imagine</div>
-              )}
-            </div>
-            {allImages.length > 1 && (
-              <div className="mt-3 grid grid-cols-4 gap-2">
-                {allImages.slice(0, 8).map((src, i) => (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    key={i}
-                    src={src}
-                    alt={`${product.name} — imagine ${i + 1}`}
-                    className="tile aspect-square w-full object-contain bg-white p-2"
-                  />
-                ))}
-              </div>
-            )}
-          </div>
+          <ProductGallery images={allImages} alt={product.name} />
 
           {/* Informații */}
           <div>
