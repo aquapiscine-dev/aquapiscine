@@ -17,7 +17,11 @@ export function getSql(): postgres.Sql {
     // (pool_size=15, fiecare instanta inghetata tinea 1 conexiune).
     global.__sql = postgres(url, {
       ssl: "require",
-      max: 1,
+      debug: process.env.DB_DEBUG === "1" ? (conn, query) => console.log(`[db ${conn}] ${String(query).slice(0, 140)}`) : undefined,
+      max: 2,
+      // transaction mode nu suporta pipelining (mai multe query-uri in-flight
+      // pe aceeasi conexiune => QUERY_TIMEOUT). max_pipeline:1 le serializeaza.
+      max_pipeline: 1,
       prepare: false,
       idle_timeout: 5,
       connect_timeout: 10,
